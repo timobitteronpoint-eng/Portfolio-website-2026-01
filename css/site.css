@@ -1,0 +1,174 @@
+/* Timo Bitter – Experience Design. Rebuilt from the Figma file "Portfolio design" / "Portfolio components". */
+/* Inter, hosted locally */
+@font-face{font-family:Inter;font-style:italic;font-weight:400;font-display:swap;src:url(../assets/fonts/inter-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:Inter;font-style:italic;font-weight:400;font-display:swap;src:url(../assets/fonts/inter-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/inter-normal-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/inter-normal-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{
+  color-scheme:light;
+  --bg:#fff;
+  --bar:#fcfcfc;          /* navigation and footer */
+  --ink:#1a1a1a;
+  --black:#000;
+  --grey:#666;
+  --muted:#b3b3b3;
+  --blue:#0090ff;         /* hover */
+  --green:#1de076;        /* click, focus, current page */
+  --panel:#e5f8fd;        /* light cyan boxes (challenge box, imprint, contact) */
+  --yellow:#f7d900;
+  --pink:#f48cf2;
+  --cyan:#33c8ec;
+  --neon:#1de076;
+  --line:#b3b3b3;
+  --max:1280px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,h4,p{margin:0;font-weight:400}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:5px}
+
+/* Navigation (component "Navigation", Property 1=Positive) */
+.nav{position:sticky;top:0;z-index:50;background:var(--bar);padding:15px 48px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between}
+/* Logo (component "Brand base"): the box always has the size of the onhover variant, so nothing around it moves */
+.brand{display:block;position:relative;flex:none;width:77px;height:40px;--o:left center}
+.brand img{position:absolute;top:0;bottom:0;left:0;margin-block:auto;max-width:none;transform-origin:var(--o);transition:transform .1s ease-out,opacity .1s ease-out}
+.brand .d{width:67px;height:35px}
+.brand .h{width:77px;height:40px;opacity:0;transform:scale(.875)}
+.brand:hover .d{opacity:0;transform:scale(1.143)}
+.brand:hover .h{opacity:1;transform:none}
+.navlink{display:flex;align-items:center;justify-content:center;width:100px;padding:15px 10px;border-radius:5px;font-weight:500;font-size:15px;line-height:normal;color:var(--grey);white-space:nowrap;transition:background .15s,color .15s}
+.navlink:hover{background:var(--blue);color:#fff}
+.navlink:active,.navlink[aria-current=page]{background:var(--green);color:#fff}
+
+/* Footer (component "Footer", Property 1=Positive) */
+.foot{background:var(--bar);padding:64px 48px 48px}
+.foot .wrap{display:flex;flex-direction:column;gap:30px}
+.foot-row{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.foot-cols{display:flex;gap:10px;align-items:flex-start}
+.foot-col{display:flex;flex-direction:column;gap:10px;font-weight:500;font-size:15px;line-height:normal}
+.foot-col:nth-child(1){width:151px}
+.foot-col:nth-child(2){width:520px}
+.foot-col:nth-child(3){padding-right:50px}
+.foot-col h4{font-weight:500;color:var(--ink);font-size:15px}
+.foot-col a{color:var(--grey);min-height:19px;transition:color .15s}
+.foot-col a:hover{color:var(--blue)}
+.foot-col a[aria-current=page]{color:var(--green)}
+.foot-brand{display:flex;flex-direction:column;gap:30px;width:77px}
+.foot-brand .brand{--o:right center}
+.foot-brand .brand img{left:auto;right:0}
+.foot small{font-weight:500;font-size:13px;line-height:19px;color:var(--grey)}
+
+/* LinkedIn icon button (component "LinkedIn") */
+.li{display:flex;align-items:center;justify-content:center;width:74.5px;padding:0 7.4px;border-radius:3.7px;border:2.2px solid transparent}
+.li img{width:35px;height:35px;transition:transform .15s}
+.li .h,.li .c{display:none}
+.li:hover .d{display:none}.li:hover .h{display:block;transform:scale(1.057)}
+.li:active .h{display:none}.li:active .c{display:block;transform:none}
+.foot-brand .li{justify-content:flex-end}
+
+/* Pill button (component "Buttons") */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;width:369px;max-width:100%;padding:10px 80px;border:1px solid var(--grey);border-radius:300px;font-size:15px;line-height:28px;color:var(--black);transition:background .15s,color .15s,border-color .15s}
+.btn img{width:45px;height:45px}
+.btn .h{display:none}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover .d{display:none}.btn:hover .h{display:block}
+
+/* Accordion (component "Accordion": Default/Onhover × collapsed/expanded) */
+.acc{border-bottom:1px solid var(--line)}
+.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:20px 0;min-height:89px;max-width:var(--max);margin-inline:auto;padding-inline:120px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc .ttl{display:flex;align-items:center;gap:20px}
+.acc .num{width:50px;font-weight:700;font-size:35px;line-height:normal;color:var(--black);transform-origin:left center;transition:color .15s,transform .15s}
+.acc .lbl{font-size:24px;line-height:normal;color:var(--black);white-space:nowrap;transform-origin:left center;transition:color .15s,transform .15s}
+.acc .ico{width:30px;height:30px;position:relative;flex:none}
+.acc .ico::before,.acc .ico::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:3px;margin-top:-1.5px;background:var(--ink);border-radius:1px;transition:transform .6s cubic-bezier(.4,0,.2,1),background .15s}
+.acc .ico::after{transform:rotate(90deg)}
+.acc[open]:not(.closing) .ico::after{transform:rotate(0deg)}
+.acc.moving{overflow:hidden}
+.acc>summary:hover .num{color:var(--blue);transform:scale(1.057)}
+.acc>summary:hover .lbl{color:var(--blue);transform:scale(1.167)}
+.acc>summary:hover .ico::before,.acc>summary:hover .ico::after{background:var(--blue)}
+.acc .body{max-width:1200px;margin-inline:auto}
+
+/* Carousel: one slide per step, arrows on the container's left and right edge (built in js/site.js) */
+[data-carousel]{position:relative;touch-action:pan-y pinch-zoom}
+[data-carousel] .view{overflow:hidden}
+[data-carousel] .track{display:flex;align-items:center;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+[data-carousel] .track>*{flex:0 0 100%;display:flex;justify-content:center;-webkit-user-select:none;user-select:none}
+.step{position:absolute;z-index:2;top:50%;width:48px;height:48px;margin-top:-24px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 2px 10px #0000001f;transition:background .15s,color .15s,border-color .15s}
+.step[hidden]{display:none}
+.step.prev{left:0}.step.next{right:0}
+.step:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.step:active{background:var(--green);border-color:var(--green)}
+.step:focus-visible{border-radius:50%}
+.step svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Video player (built in js/site.js), same look as the carousel arrows */
+[data-player]{position:relative;overflow:hidden}
+[data-player] video{cursor:pointer}
+[data-player].idle,[data-player].idle video{cursor:none}
+.pl-go,.pl-bar{position:absolute;z-index:2;left:50%;display:flex;align-items:center}
+.pl-go{top:50%;transform:translate(-50%,-50%)}
+.pl-bar{bottom:calc(30px + var(--lift,0px));transform:translateX(-50%)}
+/* Still image: moved up a little, so the centred button never covers the title */
+.pl-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateY(-6.5%);pointer-events:none}
+[data-player]:has(.pl-still:not([hidden])) video{opacity:0}
+.pl-go[hidden],.pl-still[hidden],.pl-bar[hidden],.pl-full[hidden]{display:none}
+.pl-go,.pl-bar{border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 2px 10px #0000001f}
+.pl-go{gap:10px;height:56px;padding:0 30px 0 22px;border-radius:300px;font-weight:500;font-size:15px;line-height:normal;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.pl-bar{gap:12px;width:min(860px,100% - 60px);height:56px;padding:0 10px;border-radius:300px;transition:opacity .25s ease}
+.idle .pl-bar{opacity:0;pointer-events:none}
+.pl-b{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;transition:background .15s,color .15s,border-color .15s}
+.pl-go svg,.pl-bar svg{width:24px;height:24px;fill:currentColor;flex:none}
+.pl-go:hover,.pl-b:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.pl-go:active,.pl-b:active{background:var(--green);border-color:var(--green)}
+.pl-go:focus-visible{border-radius:300px}
+.pl-b:focus-visible{border-radius:50%}
+.pl-time{flex:none;min-width:84px;text-align:center;font-weight:500;font-size:13px;line-height:19px;color:var(--grey);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl-r{-webkit-appearance:none;appearance:none;height:24px;margin:0;background:none;cursor:pointer;--p:0%}
+.pl-seek{flex:1}
+.pl-vol{flex:none;width:80px;margin-right:6px}
+.pl-r::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--blue) var(--p),#d9d9d9 var(--p))}
+.pl-r::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--blue) var(--p),#d9d9d9 var(--p))}
+.pl-r::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--blue)}
+.pl-r::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--blue)}
+[data-player]:fullscreen{background:#000;display:flex;align-items:center}
+[data-player]:fullscreen video{width:100%!important;height:100%;aspect-ratio:auto!important;object-fit:contain!important;background:#000!important}
+
+/* Pages */
+[data-page]{display:none}
+[data-page].on{display:block}
+
+@media (max-width:900px){
+  .nav{padding:12px 20px}
+  .foot{padding:48px 20px 40px}
+  .foot-row{flex-direction:column;align-items:flex-start}
+  .foot-cols{flex-direction:column;gap:30px}
+  .foot-col:nth-child(n){width:auto;padding:0}
+  .foot-brand .brand{--o:left center}
+  .foot-brand .brand img{left:0;right:auto}
+  .foot-brand .li{justify-content:flex-start}
+  .step{width:40px;height:40px;margin-top:-20px}
+  .step.prev{left:-12px}.step.next{right:-12px}
+  .pl-bar{bottom:calc(12px + var(--lift,0px))}
+  .pl-go{width:48px;height:48px;padding:0;justify-content:center}
+  .pl-go span{display:none}
+  .pl-still{transform:translateY(-13%)}
+  .pl-bar{width:calc(100% - 24px);height:48px;gap:4px;padding:0 4px}
+  .pl-vol{display:none}
+  .acc>summary{padding-inline:20px}
+  .acc .lbl{font-size:20px;white-space:normal}
+  .acc>summary:hover .lbl{transform:scale(1.1)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.txtlink{text-decoration:underline;text-underline-offset:3px}
+.txtlink:hover{color:var(--blue)}
+.txtlink:active{color:var(--green)}

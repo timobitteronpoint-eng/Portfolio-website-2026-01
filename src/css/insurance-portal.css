@@ -1,0 +1,129 @@
+/* Insurance customer portal case (SSP, simplesurance / Allianz), Figma frame 2535:73006 */
+
+/* Hero (2578:30898): navy #143861, 1280×513 illustration (exported), title block (one line since the Figma Site update) overlaps its lower 124px */
+[data-page="insurance-portal"] .ip-hero{background:#143861;color:#fff;overflow:hidden}
+[data-page="insurance-portal"] .ip-hero-art{max-width:1280px;margin:0 auto -124px}
+[data-page="insurance-portal"] .ip-hero-art img{width:100%;height:auto}
+[data-page="insurance-portal"] .ip-hero-txt{position:relative;width:100%;max-width:1280px;margin-inline:auto;padding:0 20px 40px;display:flex;flex-direction:column;gap:22px;text-align:center;font-weight:500}
+[data-page="insurance-portal"] .ip-hero h1{font-weight:500;font-size:24px;line-height:35px;color:#fff}
+[data-page="insurance-portal"] .ip-tags{font-size:15px;line-height:27px;color:#fff}
+
+/* Project Quick Sheet */
+[data-page="insurance-portal"] .ip-sheet{max-width:1280px;margin-inline:auto;padding:120px 120px 70px;display:flex;flex-direction:column;gap:50px;align-items:flex-start;color:#1a1a1a}
+[data-page="insurance-portal"] .ip-highlights{width:100%;padding:20px 0;display:flex;flex-direction:column;gap:40px;text-align:center}
+[data-page="insurance-portal"] .ip-highlights h2{font-weight:500;font-size:35px;line-height:65px}
+[data-page="insurance-portal"] .ip-why h3{font-weight:500;font-size:18px;line-height:28px}
+[data-page="insurance-portal"] .ip-highlights p{font-size:15px;line-height:28px}
+
+[data-page="insurance-portal"] .ip-quick{width:100%;background:#e7f9fd;border-radius:20px;padding:20px 30px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:10px;align-items:start;font-weight:500}
+[data-page="insurance-portal"] .ip-quick>div{display:flex;flex-direction:column;gap:15px}
+[data-page="insurance-portal"] .ip-quick h3{font-weight:500;font-size:24px;line-height:normal}
+[data-page="insurance-portal"] .ip-quick ol{margin:0;padding-left:22.5px;display:flex;flex-direction:column;gap:15px;font-size:15px;line-height:normal}
+[data-page="insurance-portal"] .ip-quick p{font-weight:500;font-size:15px;line-height:28px}
+
+[data-page="insurance-portal"] .ip-toolbox{width:100%;padding:20px 0;display:flex;flex-direction:column;gap:40px;align-items:center}
+[data-page="insurance-portal"] .ip-toolbox h3{font-weight:500;font-size:24px;line-height:normal}
+[data-page="insurance-portal"] .ip-icons{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:100px;justify-content:center;align-items:center}
+[data-page="insurance-portal"] .ip-icons li{width:65px;height:65px;display:flex;align-items:center;justify-content:center}
+[data-page="insurance-portal"] .ip-gws{position:relative;display:block;width:42.667px;height:44px;background:#fff;border-radius:6px;overflow:hidden}
+[data-page="insurance-portal"] .ip-gws img{position:absolute;left:4.66%;top:6.94%}
+
+[data-page="insurance-portal"] .ip-cols{width:100%;padding:20px 0;display:flex;gap:50px;align-items:flex-start}
+[data-page="insurance-portal"] .ip-cols>div{flex:1 0 0;display:flex;flex-direction:column;gap:15px}
+[data-page="insurance-portal"] .ip-cols h3{font-size:24px;line-height:normal;color:#1a1a1a}
+[data-page="insurance-portal"] .ip-cols ul{margin:0;font-size:15px;line-height:35px;color:#666}
+[data-page="insurance-portal"] .ip-plain{list-style:none;padding:0}
+[data-page="insurance-portal"] .ip-dots{list-style:disc;padding-left:22.5px}
+
+/* Story Details Accordions */
+[data-page="insurance-portal"] .ip-details-title{max-width:1280px;margin-inline:auto;padding:30px 120px;font-weight:500;font-size:34px;line-height:normal;color:#1a1a1a}
+[data-page="insurance-portal"] .acc{border-bottom-color:#808080}
+
+/* Carousel ("Project Carousel"): starts at the 120px content edge, runs past the right edge */
+[data-page="insurance-portal"] .ip-sheet{padding-bottom:50px}
+[data-page="insurance-portal"] .ip-carousel{width:calc(100% - 240px);max-width:1040px;margin:0 auto 70px}
+[data-page="insurance-portal"] .ip-carousel img{width:960px;height:auto}
+
+/* Expanded accordion content: 960 wide, 50px under the header, 40px between blocks, 50px bottom */
+[data-page="insurance-portal"] .ip-body{padding:50px 120px 50px;display:flex;flex-direction:column;align-items:center;gap:40px;color:#000;font-size:15px;line-height:28px}
+[data-page="insurance-portal"] .ip-body>*{width:100%}
+[data-page="insurance-portal"] .ip-body img{height:auto}
+[data-page="insurance-portal"] .ip-center{text-align:center}
+[data-page="insurance-portal"] .ip-p p+p{margin-top:28px}
+[data-page="insurance-portal"] .ip-p .ip-gap2{margin-top:56px}
+[data-page="insurance-portal"] .ip-body h4{font-size:24px;line-height:28px;font-weight:400}
+[data-page="insurance-portal"] .ip-stack{display:flex;flex-direction:column;gap:20px}
+[data-page="insurance-portal"] .ip-block{display:flex;flex-direction:column;gap:10px}
+[data-page="insurance-portal"] .ip-box{margin:0;background:#e7f9fd;border-radius:20px;padding:20px 30px 20px 52.5px;list-style:disc}
+[data-page="insurance-portal"] .ip-plan{width:calc(100% + 40px)!important;max-width:none;margin-inline:-20px}
+[data-page="insurance-portal"] .ip-imgs{display:flex;gap:10px;align-items:center;justify-content:center}
+[data-page="insurance-portal"] .ip-imgs>*{flex:1 1 0;width:100%}
+[data-page="insurance-portal"] .ip-px20{padding-inline:20px}
+[data-page="insurance-portal"] .ip-px40{padding-inline:40px}
+[data-page="insurance-portal"] .ip-px120{padding-inline:120px}
+[data-page="insurance-portal"] .ip-fit{position:relative}
+[data-page="insurance-portal"] .ip-fit img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+[data-page="insurance-portal"] .ip-double{padding:20px 0;display:flex;flex-direction:column;gap:20px}
+[data-page="insurance-portal"] .ip-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+[data-page="insurance-portal"] .ip-grey{background:#d9d9d9;padding-inline:120px}
+[data-page="insurance-portal"] .ip-grey img{width:100%}
+
+/* Text next to an image (Phase II matrix, Phase III phone) */
+[data-page="insurance-portal"] .ip-side{display:flex;gap:20px;align-items:flex-start;padding:20px 0}
+[data-page="insurance-portal"] .ip-side-txt{flex:1 0 0;display:flex;flex-direction:column;gap:30px}
+[data-page="insurance-portal"] .ip-matrix{width:244px;height:500px!important;object-fit:cover;flex:none}
+[data-page="insurance-portal"] .ip-device{width:211px;flex:none}
+
+/* Contact wall (3207:51199) */
+[data-page="insurance-portal"] .ip-contact{background:linear-gradient(90deg,#e0f8fd 7.76%,#d5eefe 91.458%);border-radius:20px;padding:100px 10px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;line-height:24px}
+[data-page="insurance-portal"] .ip-contact-h{font-size:24px;line-height:40px}
+[data-page="insurance-portal"] .ip-contact .btn{width:auto;padding:10px 40px}
+
+/* Phase III */
+[data-page="insurance-portal"] .ip-complex{position:relative;display:flex;flex-direction:column;align-items:flex-end;padding:30px;overflow:hidden}
+[data-page="insurance-portal"] .ip-complex-bg{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover}
+[data-page="insurance-portal"] .ip-card{position:relative;width:480px;max-width:100%;background:#fff;border-radius:20px;padding:20px 15px;filter:drop-shadow(0 4px 20px rgba(0,0,0,.15));text-align:center}
+[data-page="insurance-portal"] .ip-card p:first-child{margin-bottom:28px}
+[data-page="insurance-portal"] .ip-link{border-top:1px solid #666;border-bottom:1px solid #666;padding:20px 0;text-align:center}
+[data-page="insurance-portal"] .ip-link a{font-size:24px;line-height:28px;color:#1e1e1e;text-decoration:underline;transition:color .15s}
+[data-page="insurance-portal"] .ip-link a:hover{color:var(--blue)}
+[data-page="insurance-portal"] .ip-fnol{width:851px!important;max-width:100%}
+[data-page="insurance-portal"] .ip-pink{background:#f58df5;border-radius:20px;padding:20px;display:flex;justify-content:center}
+[data-page="insurance-portal"] .ip-pink img{width:530px;max-width:100%}
+[data-page="insurance-portal"] .ip-learn{margin-top:58px;background:#e7f9fd;border-radius:20px;padding:20px 30px;display:flex;gap:40px;align-items:flex-start;font-weight:500}
+[data-page="insurance-portal"] .ip-learn>div{flex:1 0 0;display:flex;flex-direction:column;gap:15px}
+[data-page="insurance-portal"] .ip-learn h3{font-weight:500;font-size:24px;line-height:normal}
+
+@media (max-width:900px){
+  [data-page="insurance-portal"] .ip-hero-art{max-width:480px;margin-bottom:0}
+  [data-page="insurance-portal"] .ip-hero-txt{padding:13px 10px 40px}
+  [data-page="insurance-portal"] .ip-sheet{padding:40px 20px 50px;gap:50px}
+  [data-page="insurance-portal"] .ip-highlights h2{font-size:24px;line-height:29px}
+  [data-page="insurance-portal"] .ip-quick{grid-template-columns:1fr;row-gap:40px;padding:20px 30px}
+  [data-page="insurance-portal"] .ip-quick ol{line-height:28px}
+  [data-page="insurance-portal"] .ip-icons{gap:20px}
+  [data-page="insurance-portal"] .ip-cols{flex-direction:column;gap:50px}
+  [data-page="insurance-portal"] .ip-cols h3{font-size:20px}
+  [data-page="insurance-portal"] .ip-cols>div{flex:none;width:100%;gap:15px}
+  [data-page="insurance-portal"] .ip-carousel{width:calc(100% - 40px)}
+  [data-page="insurance-portal"] .ip-details-title{padding:30px 20px;font-size:26px}
+  [data-page="insurance-portal"] .ip-body{padding:20px 20px 40px;gap:30px}
+  [data-page="insurance-portal"] .ip-body h4{font-size:20px}
+  [data-page="insurance-portal"] .ip-plan{width:100%!important;margin-inline:0}
+  [data-page="insurance-portal"] .ip-box{padding:15px 15px 15px 37.5px}
+  [data-page="insurance-portal"] .ip-pair{grid-template-columns:1fr;gap:28px}
+  [data-page="insurance-portal"] .ip-imgs{flex-direction:column}
+  [data-page="insurance-portal"] .ip-imgs>*{flex:none}
+  [data-page="insurance-portal"] .ip-px20,[data-page="insurance-portal"] .ip-px40,[data-page="insurance-portal"] .ip-px120{padding-inline:0}
+  [data-page="insurance-portal"] .ip-grey{padding-inline:20px}
+  [data-page="insurance-portal"] .ip-side{flex-direction:column;align-items:center;padding:0}
+  [data-page="insurance-portal"] .ip-side-txt{flex:none;width:100%;gap:20px}
+  [data-page="insurance-portal"] .ip-contact{padding:60px 20px}
+  [data-page="insurance-portal"] .ip-contact-h{font-size:20px;line-height:30px}
+  [data-page="insurance-portal"] .ip-contact .btn{padding:10px 24px;white-space:nowrap}
+  [data-page="insurance-portal"] .ip-complex{padding:20px 12px}
+  [data-page="insurance-portal"] .ip-link a{font-size:20px}
+  [data-page="insurance-portal"] .ip-pink{padding:12px}
+  [data-page="insurance-portal"] .ip-learn{margin-top:20px;flex-direction:column;gap:30px;padding:20px}
+  [data-page="insurance-portal"] .ip-learn>div{flex:none;width:100%}
+}

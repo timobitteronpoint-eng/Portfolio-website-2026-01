@@ -1,0 +1,291 @@
+<section data-page="insurance-portal" data-title="Insurance customer portal">
+  <!-- Hero (2578:30898): illustration "Header_011" (2578:30899) exported as one image, title block overlaps its lower 159px -->
+  <header class="ip-hero">
+    <div class="ip-hero-art">
+      <picture><source media="(max-width: 900px)" srcset="assets/insurance-portal/hero-mobile.png" width="375" height="320"><img src="assets/insurance-portal/hero.png" width="1280" height="513" alt="Four phone screens in a row: the partner banking app, a 'Moving to Service Portal' dialog, a loading screen and the insurance policy details in the portal, next to the Allianz and simplesurance logos"></picture>
+    </div>
+    <div class="ip-hero-txt">
+      <h1>How I built a customer portal for insurance partners</h1>
+      <p class="ip-tags">Discovery | Definition | Ideation | Prototyping | Mobile</p>
+    </div>
+  </header>
+
+  <!-- Project Quick Sheet (2578:57283) -->
+  <div class="ip-sheet">
+    <div class="ip-highlights">
+      <h2>Preparing a white labeled demo product</h2>
+      <div class="ip-why">
+        <h3>Why this story?</h3>
+        <p>At Simplesurance, speed and precision mattered. In this story I demonstrate how I approach product development in fast and murky environments, with little information and the necessity to quickly produce demos for all kinds of prospects.</p>
+      </div>
+    </div>
+
+    <div class="ip-quick">
+      <div>
+        <h3>Business challenge</h3>
+        <ol>
+          <li>Make embedded insurance attractive for third party partners</li>
+          <li>Enable self-service to millions of customers</li>
+          <li>Save customer support cost in embedded insurance</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Solution approach</h3>
+        <p>Build a comprehensive self-service environment that enables a seamless transition from partner app to insurance management</p>
+      </div>
+    </div>
+
+    <div class="ip-toolbox">
+      <h3>Toolbox for this story</h3>
+      <ul class="ip-icons">
+        <li><img src="assets/insurance-portal/figma.svg" width="29.333" height="43" alt="Figma"></li>
+        <li><img src="assets/insurance-portal/miro.svg" width="44" height="44" alt="Miro"></li>
+        <li><img src="assets/insurance-portal/jira.svg" width="45" height="45" alt="Jira"></li>
+        <li><span class="ip-gws"><img src="assets/insurance-portal/google-workspace.svg" width="38.024" height="36.926" alt="Google Workspace"></span></li>
+      </ul>
+    </div>
+
+    <div class="ip-cols">
+      <div>
+        <h3>Contributors &amp; roles</h3>
+        <ul class="ip-plain">
+          <li>Timo Bitter - UX/UI Designer (discovery &amp; implementation)</li>
+          <li>Andi Beka - Head of Design (lead)</li>
+          <li>Andersen Labs Design Team (collaborators)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Desired outcomes</h3>
+        <ul class="ip-dots">
+          <li>Improved First Contact Resolution Time</li>
+          <li>Manual support volume decrease</li>
+          <li>Customer Satisfaction Score 90% and more</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Carousel (I2578:57283;2578:51076): 3 slides of 960×500, one per step. The arrows are a deliberate exception to Figma. -->
+  <div class="ip-carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="High-fidelity UI designs">
+    <div class="track">
+      <div><img src="assets/insurance-portal/slide-1.png" width="960" height="500" loading="lazy" alt="High-fidelity UI designs: three portal screens – policy details, a confirmation of customisations and a new offer – in front of yellow, pink and red pill shapes"></div>
+      <div><img src="assets/insurance-portal/slide-2.png" width="960" height="500" loading="lazy" alt="Customer journey board with the steps of a flow laid out as a row of screens"></div>
+      <div><img src="assets/insurance-portal/slide-3.png" width="960" height="500" loading="lazy" alt="FNOL flow: a row of nine phone screens of the first notice of loss journey"></div>
+    </div>
+  </div>
+
+  <!-- Story Details Accordions (2836:75057) -->
+  <div class="ip-details">
+    <h2 class="ip-details-title">Explore details about this story</h2>
+
+    <details class="acc">
+      <summary><span class="ttl"><span class="num">01</span><span class="lbl">Discovery</span></span><span class="ico" aria-hidden="true"></span></summary>
+      <!-- SSP Phase I expanded (2578:63528) -->
+      <div class="body ip-body">
+        <img class="ip-plan" src="assets/insurance-portal/p1-plan.png" width="1000" height="500" loading="lazy" alt="Project plan with the Discovery phase highlighted">
+
+        <div class="ip-p ip-center">
+          <p>The design team was activated early in the RFP stage. The partner bank was interested in an insurance integration within their existing mobile banking environment. Their target group study focused on SME business customers in the Netherlands, who seek to save time and effort on managing business related insurance policies. The first insurance products to be integrated were "company car insurance" and "civil liability" and the relevant generative findings were produced by the B-partner beforehand.</p>
+          <p>The insurance frontend (the so called "Insurance wallet") on the B-partner app was devised by their teams, while the integrated self-service environment became a Simplesurance project. The initial communication channels facilitated the exchange of requirements with the insurance provider and the B-partner side. Our initial task during Discovery involved the collection of information around the self service environment. </p>
+          <p>The document below, produced by the insurance provider shows a selection of core features. The user can see and edit their insurance policy information, their user data, can file and track the status of a claim and cancel their policies. However a demonstrable customer value metric (as a NSM) had not been defined. Therefore, we had to consider the core business value delivered by the portal: high FCT and low CES with minimal human support required.</p>
+        </div>
+
+        <div class="ip-stack">
+          <p>Key risks had to be investigated during the discovery process:</p>
+          <ul class="ip-box">
+            <li>Legal bottlenecks, which demand technical/formal communication on the frontend.</li>
+            <li>Asynchronous data flows between B-partner and portal environment incl. the insurance provider side.</li>
+            <li>Redundancy of manual information input.</li>
+            <li>User errors, as failure could lead to effort lost and a high task abandonment rate.</li>
+            <li>The cognitive load associated with a complex, multi-step process such as filing a claim or submitting documents.</li>
+          </ul>
+        </div>
+
+        <div class="ip-imgs ip-px40">
+          <img src="assets/insurance-portal/p1-spec-1.jpg" width="1700" height="2201" loading="lazy" alt="Feature specification document from the insurance provider, page 1">
+          <img src="assets/insurance-portal/p1-spec-2.jpg" width="1700" height="2200" loading="lazy" alt="Feature specification document from the insurance provider, page 2">
+        </div>
+
+        <div class="ip-stack">
+          <div class="ip-block">
+            <h4>Understanding the partner app journey</h4>
+            <p>In addition to the RFP documents, we received materials related to the envisioned customer journeys on the B-partner banking app. For example, in the board below the quote and buy journey for a new insurance coverage is shown. Each step is enriched with screenshots and descriptions of processes, consent stages and datapoints the user has to submit for eligibility. We used this as a starting point to understand:</p>
+          </div>
+          <ul class="ip-box">
+            <li>Which datapoints must be reflected in the self service environment.</li>
+            <li>Which datapoints are essential or optional.</li>
+            <li>Touchpoints for consent steps such as marketing consent to the insurance provider.</li>
+            <li>The possible entry points from the banking app to the self service environment.</li>
+            <li>Where datapoints can be captured and used to reduce complexity.</li>
+            <li>Where key and advanced features are used during the journey.</li>
+            <li>Market specific legal constraints.</li>
+          </ul>
+          <p>Furthermore, we had to capture the scope of the whitelabeling requirement. Since we didn't have much clarity on this subject, we proceeded to mapping customer journeys to possible scenarios, based on a low-intensity approach. We aimed to steer conversations with stakeholders towards the whitelabel-capabilities.</p>
+          <div class="ip-imgs ip-px40">
+            <img src="assets/insurance-portal/p1-journey-board.png" width="1925" height="1540" loading="lazy" alt="Board of the quote and buy journey in the partner banking app, each step with screenshots and notes">
+          </div>
+          <div class="ip-double">
+            <h4>Mapping requirements</h4>
+            <div class="ip-pair">
+              <div>
+                <p>The approach we chose was derived from the key requirements, which products the user can interact with, how they arrive at the self-service environment and its whitelabel-ability.</p>
+                <p>Important consideration was given to the entry points from the partner app. I assumed that important actions, such as filing a claim or managing a contract would send the user directly to the corresponding frontend.</p>
+              </div>
+              <p>Based on three service levels, we began to map conceptual journeys in which every step resembles an added layer of service complexity. For example, the SL1 journey leads the user to a human point of contact, while the SL3 journey includes the full task without any human support or redirection to another third-party environment. Before preparing external deliverables we aligned internally on this approach.</p>
+            </div>
+          </div>
+          <div class="ip-imgs ip-px40">
+            <div class="ip-fit" style="aspect-ratio:2081/2641"><img src="assets/insurance-portal/p1-service-levels-1.jpg" width="2400" height="3676" loading="lazy" alt="Conceptual journeys mapped by service level, part 1"></div>
+            <img src="assets/insurance-portal/p1-service-levels-2.png" width="2081" height="2641" loading="lazy" alt="Conceptual journeys mapped by service level, part 2">
+          </div>
+          <div class="ip-block">
+            <h4>Internal research</h4>
+            <p>The meta portal was supposed to replace existing frontends within the insurance providers' ecosystem. Therefore, we enriched the above material with insights into the structure and functionality of self-service environments related to processing claims, changing a policy and amending customer data. Our samples consisted of frontends from the Allianz ecosystem and a few third-party providers. We identified the logic of sequential steps in these flows and created a sitemap. We also identified touchpoints for:</p>
+          </div>
+          <ul class="ip-box">
+            <li>Additional datapoints</li>
+            <li>Legal steps</li>
+            <li>Payment</li>
+            <li>Customer support</li>
+            <li>Customer feedback</li>
+            <li>External interactions such as confirmation emails.</li>
+          </ul>
+          <div class="ip-grey">
+            <img src="assets/insurance-portal/p1-sitemap.jpg" width="2400" height="2350" loading="lazy" alt="Sitemap of the self-service environment with the sequential steps of its flows">
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="ttl"><span class="num">02</span><span class="lbl">Definition</span></span><span class="ico" aria-hidden="true"></span></summary>
+      <!-- SSP Phase II expanded (2578:63721) -->
+      <div class="body ip-body">
+        <img class="ip-plan" src="assets/insurance-portal/p2-plan.png" width="1000" height="500" loading="lazy" alt="Project plan with the Definition phase highlighted">
+
+        <div class="ip-side">
+          <div class="ip-side-txt">
+            <h4>Definition</h4>
+            <div class="ip-block">
+              <div class="ip-p">
+                <p>With our input material enriched, we moved on to the definition stage. Our understanding was that the meta portal is modular in its functionality, since it was planned to be used for other business partners in areas such as telecommunication, travel and electronics, therefore extending beyond the bancassurance case.</p>
+                <p>We used a matrix to visualise the modular component parts of the meta portal based on three variables:</p>
+              </div>
+              <ul class="ip-box">
+                <li>Frontend</li>
+                <li>Products</li>
+                <li>Capabilities</li>
+              </ul>
+              <div class="ip-p">
+                <p>Each segment can be further expanded by adding new capabilities and products. The combination of feature and product results in a microjourney. For example if "file claim" and "track claim" are checked for "home insurance", the resulting customer journey demo would include these two features.</p>
+                <p>In our example, the motor insurance journey was the flagship demo, ranging from modifying contract data to first notice of loss (FNOL) to contract termination. </p>
+              </div>
+            </div>
+          </div>
+          <img class="ip-matrix" src="assets/insurance-portal/p2-matrix.png" width="1997" height="4096" loading="lazy" alt="Matrix of the meta portal's modular parts: frontends, products and capabilities">
+        </div>
+
+        <div class="ip-stack">
+          <p>Together with the technical team and stakeholders from the insurance provider side, we organised a workshop to discuss the scope of integration for the RFP stage. Our attempt was to communicate:</p>
+          <ul class="ip-box">
+            <li>Existing gaps in knowledge on our side.</li>
+            <li>The need to define on the scope of portal integration.</li>
+            <li>How the technical architecture will impact customer journeys.</li>
+          </ul>
+        </div>
+
+        <div class="ip-stack">
+          <p>The trigger for this workshop was the decision to integrate micro-frontends. This approach utilised a micro-services architecture, in which existing insurance provider assets were connected to the Meta Portal. The workshop resulted in valuable insights, including:</p>
+          <ul class="ip-box">
+            <li>Service Level 1 (human point of contact) was not desired.</li>
+            <li>The micro-frontend architecture should be designed to not restrict UI design.</li>
+            <li>Backwards communication between portal to banking app was just possible in limited cases. Therefore delays in data processing and mirroring on the banking app had to be communicated to users on the frontend.</li>
+            <li>Where email communication and mobile notifications would be included related to agent requests, update and confirmation steps.</li>
+          </ul>
+        </div>
+
+        <!-- Contact wall (3207:51199) -->
+        <div class="ip-contact">
+          <p class="ip-contact-h">Are you interested in learning more about this case study?</p>
+          <p>Don’t hesitate to reach out to me. I’m happy to give you a full walkthrough of approach and results.</p>
+          <a class="btn" href="https://calendly.com/timo-bitter-onpoint/30min" target="_blank" rel="noopener"><img class="d" src="assets/shared/calendar.svg" alt=""><img class="h" src="assets/shared/calendar-hover.svg" alt="">Book a call with me</a>
+        </div>
+
+        <p class="ip-center">We mapped datapoints to individual steps and began sketching wireframes. As shown below, we sequenced logical steps between partner banking app and insurance portal. As part of the requirement to generalise the Meta Portal, we had devised steps that were agnostic to any specific product. This was our starting point for building specialised journeys.</p>
+
+        <div class="ip-imgs ip-px20">
+          <img src="assets/insurance-portal/p2-wireframes.jpg" width="2400" height="1239" loading="lazy" alt="Wireframe sketches sequencing the steps between partner banking app and insurance portal">
+        </div>
+
+        <div class="ip-p ip-center">
+          <p>Using a Material 3 library, we created prototypes in reference to the service levels we had proposed in our alignment model. The demos were used as a stepping stone for concrete alignment with stakeholders. Since we tried to communicate the whitelabel-capabilities of the Meta Portal, we abstained from any branding and kept the mid-fidelity flows simple and clean. The result was to focus further development on a deep integration with full support, resembling Service Level 3.</p>
+        </div>
+
+        <div class="ip-imgs ip-px120">
+          <img src="assets/insurance-portal/p2-midfi-flows.jpg" width="2400" height="2640" loading="lazy" alt="Unbranded mid-fidelity flows for policy configuration, built with a Material 3 library">
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="ttl"><span class="num">03</span><span class="lbl">Delivery</span></span><span class="ico" aria-hidden="true"></span></summary>
+      <!-- SSP Phase III expanded (2578:63844) -->
+      <div class="body ip-body">
+        <img class="ip-plan" src="assets/insurance-portal/p3-plan.png" width="1000" height="500" loading="lazy" alt="Project plan with the Hi-Fi Prototyping phase highlighted">
+
+        <div class="ip-complex">
+          <img class="ip-complex-bg" src="assets/insurance-portal/p3-hifi-bg.png" width="1174" height="894" loading="lazy" alt="Button states from the NDBX component library: blue and bright buttons in default, hover, focus, active and disabled states">
+          <div class="ip-card">
+            <p>In collaboration with the design teams from Andersen Labs, we began to create the first high-fidelity demos. The Andersen designers received instructions to develop screens using the NDBX component library from Allianz Global Digital Factory.</p>
+            <p><a class="txtlink" href="https://globaldigitalfactory.allianz.com/blog/ndbx-allianz-new-digital-brand-experience.html" target="_blank" rel="noopener">Read more about NDBX here.</a></p>
+            <p>The NDBX system was designed with accessibility in mind. Although it creates a unified look and feel with distinctive brand elements, we had doubts about its whitelabel-capabilities. As a personal note: A whitelabel-analysis should have been conducted before applying the NDBX Library. We received generic screen templates from Andersen and commenced with creating high-fidelity customer journey demos.</p>
+          </div>
+        </div>
+
+        <div class="ip-p ip-center">
+          <p>The product in focus for the RFP was motor insurance. We used our internal research and the B-partner input material to draft a delivery package of high fidelity journeys for proof of concept. Note that at this point, the whitelabel-capabilities of the Meta Portal were not developed hence the portal screens depicted below retain their pronounced Allianz look and feel.</p>
+          <p>These journeys were our finishing line in the RFP pitch. They contain the FNOL and help center flows, contract amendmend and cancellation for motor insurance.</p>
+          <p>Please access the prototype using the link below. It will take you to the Figma prototype view, where you can explore all customer journeys.</p>
+        </div>
+
+        <div class="ip-link">
+          <a href="https://www.figma.com/proto/DVbTiY79pFcumH4lOYbaak/Work-supplement?node-id=286-67289&amp;viewport=5586%2C5157%2C0.75&amp;t=RP5MQC2gyTSpYDQ3-8&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=286%3A67289&amp;page-id=0%3A1&amp;hide-ui=1" target="_blank" rel="noopener">Link to Figma Prototype</a>
+        </div>
+
+        <img class="ip-fnol" src="assets/insurance-portal/p3-travel-fnol.png" width="851" height="459" loading="lazy" alt="High-fidelity FNOL journey screens in the Allianz look and feel">
+
+        <div class="ip-side">
+          <img class="ip-device" src="assets/insurance-portal/p3-device-mockup.png" width="211" height="447" loading="lazy" alt="Phone mockup showing the insurance portal">
+          <div class="ip-side-txt">
+            <h4>Conclusion</h4>
+            <div class="ip-p">
+              <p>The collaboration with banks would proceed and include an increasingly large set of products.</p>
+              <p>Andersen would continue to develop and refine the Meta Portal which would see many more iterations related to its design. Due to our continuing involvement with bancassurance pitches, the Simplesurance design team would work more closely with Andersen, sharing libraries, knowledge and reviewing customer journeys.</p>
+              <p>As of late 2024, the Meta Portal would be used for RFP pitches in business segments such as telecommunication and travel services. The ever evolving environment presented a challenge: consistent channels of communication had to be maintained and latest designs made available to all participating design teams. We refined our slack channel infrastructure and email communications by establishing weekly rituals for mutual updates. The design ops role became a crucial factor of success in our team.</p>
+              <p class="ip-gap2">The ING/Allianz insurance integration for SMEs went live around July 2024.<br><a class="txtlink" href="https://www.ing.nl/en/business/insurance" target="_blank" rel="noopener">Information on partner bank website.</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ip-pink">
+          <img src="assets/insurance-portal/p3-screen-pattern.png" width="530" height="445" loading="lazy" alt="Insurance meta portal – selected screen pattern: policy details, success, questionnaire, quotation, review, portal dashboard, journey fork and selection screens">
+        </div>
+
+        <div class="ip-learn">
+          <div>
+            <h3>01 Unclear environment</h3>
+            <p>We had to learn how to work with unclear, sometimes diverging requirements. Alignment with stakeholders was key. Our deliverables had to elicit trust from stakeholders while facilitating clarity.</p>
+          </div>
+          <div>
+            <h3>02 Proactive discovery</h3>
+            <p>Early in the RFP phase, we began enriching our input material with research, assumptions and design proposals. This helped to steer conversation among stakeholders and eased decision making.</p>
+          </div>
+          <div>
+            <h3>03 Scalable design</h3>
+            <p>The Meta Portal as a breathing product had to be scalable and adaptable to a wide range of unknown variables. We had to make sure that our proposals reflected the desire for scalable design.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>

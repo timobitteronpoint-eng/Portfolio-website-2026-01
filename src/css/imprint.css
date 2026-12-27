@@ -1,0 +1,18 @@
+/* Imprint – Figma "MacBook Air - 9" 2836:74760 / Main Content wrapper 2836:74762 */
+[data-page="imprint"] .band{background:#e7f9fd;padding:100px;min-height:832px;display:flex;flex-direction:column;justify-content:center}
+[data-page="imprint"] .card{width:500px;max-width:100%;margin-inline:auto;background:#fff;border-radius:20px;padding:20px 50px;display:flex;flex-direction:column;gap:30px;font-size:15px;line-height:28px;color:#161616}
+[data-page="imprint"] .card h1{font-size:24px;line-height:40.823px;font-weight:400;color:#161616}
+[data-page="imprint"] .name{font-weight:600}
+[data-page="imprint"] .card a{transition:color .15s}
+[data-page="imprint"] .card a:hover{color:#0090ff}
+[data-page="imprint"] .mail{text-decoration:underline;text-underline-offset:auto;text-decoration-thickness:from-font}
+[data-page="imprint"] .privacy{display:flex;flex-direction:column;gap:28px;font-style:italic;color:#666}
+[data-page="imprint"] .privacy h2{font-size:20px;line-height:28px;font-style:normal;color:#161616}
+[data-page="imprint"] .privacy h3{font-size:18px;line-height:28px}
+[data-page="imprint"] .privacy a{text-decoration:underline;text-underline-offset:auto;text-decoration-thickness:from-font}
+[data-page="imprint"] .privacy strong{font-weight:600}
+@media (max-width:900px){
+  [data-page="imprint"] .band{padding:100px 20px;min-height:0}
+  [data-page="imprint"] .card{padding:20px clamp(20px,13vw,50px)}
+  [data-page="imprint"] .mail{overflow-wrap:anywhere}
+}

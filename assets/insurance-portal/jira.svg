@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="45" height="45" viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="jira-1 1" clip-path="url(#clip0_0_12436)">
+<path id="Vector" d="M40.9116 4.822H21.5632C21.5632 7.13844 22.4834 9.36001 24.1213 10.998C25.7593 12.636 27.9809 13.5562 30.2973 13.5562H33.8615V16.9975C33.8647 21.8168 37.7707 25.723 42.59 25.7261V6.50047C42.59 5.57374 41.8388 4.822 40.9116 4.822Z" fill="#2684FF"/>
+<path id="Vector_2" d="M31.3373 14.462H11.9891C11.9921 19.2814 15.8981 23.1875 20.7176 23.1907H24.2818V26.643C24.2879 31.4623 28.1966 35.3658 33.0159 35.3658V16.1408C33.0159 15.2137 32.2644 14.462 31.3373 14.462Z" fill="url(#paint0_linear_0_12436)"/>
+<path id="Vector_3" d="M21.7594 24.098H2.411C2.411 28.9218 6.32156 32.8322 11.1452 32.8322H14.7205V36.2733C14.7237 41.0883 18.6229 44.9927 23.438 45.0018V25.7766C23.438 24.8496 22.6864 24.098 21.7594 24.098Z" fill="url(#paint1_linear_0_12436)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_12436" x1="5274.94" y1="24.086" x2="3187.65" y2="2463.4" gradientUnits="userSpaceOnUse">
+<stop offset="0.18" stop-color="#0052CC"/>
+<stop offset="1" stop-color="#2684FF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_12436" x1="5406.81" y1="51.296" x2="2992.35" y2="2711.82" gradientUnits="userSpaceOnUse">
+<stop offset="0.18" stop-color="#0052CC"/>
+<stop offset="1" stop-color="#2684FF"/>
+</linearGradient>
+<clipPath id="clip0_0_12436">
+<rect width="45" height="45" fill="white"/>
+</clipPath>
+</defs>
+</svg>

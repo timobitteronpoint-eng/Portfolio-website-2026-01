@@ -1,0 +1,61 @@
+/* About me – Figma "MacBook Air - 8" 2836:70513 */
+/* Hero (2836:70515) */
+[data-page="about"] .hero{overflow:clip;display:flex;justify-content:center;align-items:stretch;gap:50px;padding:100px 20px}
+[data-page="about"] .collage{flex:none;width:400px;height:400px;display:flex;align-items:center}
+[data-page="about"] .core{position:relative;width:400px;height:309.65px}
+[data-page="about"] .blk{position:absolute;display:flex;align-items:center;justify-content:center}
+[data-page="about"] .blk i{display:block;border-radius:20.575px}
+[data-page="about"] .cyan{left:0;top:50.53px;width:130.026px;height:234.325px}
+[data-page="about"] .cyan i{width:110.537px;height:220.372px;background:#34caee;transform:rotate(-7.75deg) skewX(-2.41deg)}
+[data-page="about"] .green{left:234.26px;top:43.24px;width:159.515px;height:255.287px}
+[data-page="about"] .green i{width:116.45px;height:224.794px;background:#1de076;transform:rotate(17.92deg) skewX(5.41deg)}
+[data-page="about"] .portrait{position:absolute;left:103.47px;top:0;width:172.641px;height:309.65px;object-fit:cover;border-radius:20.573px;box-shadow:0 0 12.725px rgba(0,0,0,.15)}
+[data-page="about"] .intro{flex:none;width:400px;display:flex;flex-direction:column;justify-content:center;gap:20px;color:#1a1a1a}
+[data-page="about"] .intro h1{font-size:35px;line-height:45px;font-weight:600}
+[data-page="about"] .intro p{font-size:24px;line-height:40px}
+[data-page="about"] .links{display:flex;align-items:center;padding:24px 0}
+[data-page="about"] .links .li{width:auto;padding:0 7.447px;justify-content:flex-end}
+
+/* Toolbox (3131:61218) */
+[data-page="about"] .toolbox{padding-bottom:100px}
+[data-page="about"] .toolbox h2,[data-page="about"] .cv h2{padding:30px 120px;font-size:34px;font-weight:500;line-height:normal;color:#1a1a1a}
+[data-page="about"] .tools{display:flex;flex-direction:column;gap:50px;padding:10px 120px}
+[data-page="about"] .pair{display:flex;gap:10px;align-items:stretch}
+[data-page="about"] .tool{flex:1 0 0;display:flex;flex-direction:column;gap:10px;color:#1a1a1a;border-left:5px solid #34caee;padding-left:20px}
+[data-page="about"] .tool.c2{border-left-color:#67d7f2}
+[data-page="about"] .tool.g{border-left-color:#1de076}
+[data-page="about"] .tool h3{font-size:24px;line-height:38px;font-weight:400}
+[data-page="about"] .tool p{font-size:15px;line-height:28px}
+[data-page="about"] .flow{width:800px;max-width:100%;height:auto;margin:0 auto}
+
+/* CV accordions (2836:70520) + expanded variants 2836:70578 / 2836:70771 */
+[data-page="about"] .cv h2{padding-bottom:20px}
+[data-page="about"] .acc .body{display:flex;flex-direction:column;gap:40px;padding:30px 120px 50px}
+[data-page="about"] .pos{display:flex;flex-direction:column;gap:20px;color:#010102}
+[data-page="about"] .pos .date{font-size:13px;line-height:15px;font-weight:500;color:#666;opacity:.8}
+[data-page="about"] .pos h3{font-size:22px;line-height:35px;font-weight:400}
+[data-page="about"] .pos h3 b{font-weight:600}
+[data-page="about"] .pos h3 a{color:#000;text-decoration:underline;text-decoration-thickness:from-font;transition:color .15s}
+[data-page="about"] .pos li a{text-decoration:underline;text-decoration-thickness:from-font;transition:color .15s}
+[data-page="about"] .pos h3 a:hover,[data-page="about"] .pos li a:hover{color:#0090ff}
+[data-page="about"] .pos ul{margin:0;padding:0 0 0 22.5px;font-size:15px;line-height:28px}
+
+@media (max-width:900px){
+  /* Mobile frame 40000003:20023 */
+  [data-page="about"] .hero{flex-direction:column;align-items:center;gap:20px;padding:40px 20px}
+  [data-page="about"] .collage{width:335px;max-width:100%;height:400px}
+  [data-page="about"] .core{width:335px;margin-left:-23px}
+  [data-page="about"] .intro{width:100%;max-width:400px}
+  [data-page="about"] .intro h1{font-size:24px;line-height:29px}
+  [data-page="about"] .intro p{font-size:20px;line-height:35px}
+  [data-page="about"] .toolbox{padding-bottom:100px}
+  [data-page="about"] .toolbox h2,[data-page="about"] .cv h2{padding:30px 20px;font-size:24px;line-height:29px}
+  [data-page="about"] .tools{padding:10px 20px}
+  [data-page="about"] .pair{flex-direction:column;gap:10px}
+  [data-page="about"] .tool{flex:none}
+  [data-page="about"] .dsk{display:none}
+  [data-page="about"] .flow{width:100%;max-width:none}
+  [data-page="about"] .acc .body{padding:10px 20px 40px;gap:32px}
+  [data-page="about"] .pos h3{font-size:19px;line-height:30px}
+  [data-page="about"] .pos li br{display:none}
+}

@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15.3888" height="15.3888" viewBox="0 0 15.3888 15.3888" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Camera">
+<circle id="Vector" cx="7.69439" cy="7.69439" r="7.69439" fill="#111111"/>
+<circle id="Vector_2" cx="7.59602" cy="7.59655" r="6.86391" fill="#232222"/>
+<circle id="Vector_3" cx="7.69386" cy="7.6944" r="2.5648" fill="url(#paint0_linear_0_84)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_84" x1="5.49546" y1="7.6944" x2="10.6251" y2="7.6944" gradientUnits="userSpaceOnUse">
+<stop stop-color="#303030"/>
+<stop offset="0.171875" stop-color="#313131" stop-opacity="0.828125"/>
+<stop offset="0.307292" stop-color="#323232" stop-opacity="0.708333"/>
+<stop offset="0.619792" stop-color="#343434" stop-opacity="0.553885"/>
+<stop offset="0.776042" stop-color="#363636" stop-opacity="0.326261"/>
+<stop offset="0.859375" stop-color="#373737" stop-opacity="0.204861"/>
+<stop offset="1" stop-color="#383838" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

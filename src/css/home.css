@@ -1,0 +1,66 @@
+/* Home – Figma "MacBook Air - 7" (2535:73009) */
+[data-page="home"]{background:#fff}
+
+/* Hero: intro video replaces "Hero image container" (2795:50130), 1280x683.68 full width */
+[data-page="home"] .hero{background:#fff}
+[data-page="home"] .hero video{width:100%;max-width:none;aspect-ratio:1280/683.68;object-fit:cover;background:#fff}
+
+/* Projects wrapper (2795:51267) */
+[data-page="home"] .projects{background:#fff;padding:120px 19.5px 40px}
+[data-page="home"] .projects h1{font-weight:500;font-size:35px;line-height:42px;color:#1a1a1a;text-align:center;margin-bottom:40px}
+[data-page="home"] .grid{max-width:1161px;margin-inline:auto;display:grid;grid-template-columns:767.8fr 374.5fr;gap:18.7px}
+[data-page="home"] .card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:20.6px;height:365px;padding:37.5px 18.7px;border-radius:18.7px;text-align:center;color:#000;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s ease}
+[data-page="home"] .card.wide{grid-column:1/-1}
+[data-page="home"] .card.yellow{background:#fada0a;--hb:#f6a800}
+[data-page="home"] .card.pink{background:#f58df5;--hb:#c404ae}
+[data-page="home"] .card.cyan{background:#34caee;--hb:#0090ff}
+/* Hover = "onhover" variants (3193:51011 / 50997 / 50983): 2px border + 0 0 20px #0000001a shadow */
+[data-page="home"] .card:hover,[data-page="home"] .card:focus-visible{box-shadow:inset 0 0 0 2px var(--hb),0 0 20px #0000001a}
+[data-page="home"] .stage{--k:1;position:relative;width:100%;height:calc(var(--h)*var(--k));flex:none}
+[data-page="home"] .stage img{position:absolute;/* no transform: keeps the images on whole pixels = sharp */top:calc(var(--t)*var(--k));left:calc(50% - var(--w)*var(--k)/2);width:calc(var(--w)*var(--k));height:auto;max-width:none}
+[data-page="home"] .card h2,[data-page="home"] .card .tags{position:relative}
+/* narrow desktop windows: cards are too narrow for the 30% larger mockups */
+@media (min-width:901px) and (max-width:1179px){[data-page="home"] .stage{--k:.77}[data-page="home"] .card.cyan .stage{--k:.9}}
+[data-page="home"] .card h2{font-weight:500;font-size:22.5px;line-height:33px}
+[data-page="home"] .card .tags{font-weight:500;font-size:12.2px;line-height:26px;color:#666}
+
+/* Lower content wrapper (40000006:35709): white, 40px top padding + 40px gaps */
+[data-page="home"] .lower{display:flex;flex-direction:column;gap:40px;padding-top:40px}
+[data-page="home"] .box{background:#fff;padding:50px 30px;display:flex;flex-direction:column;gap:50px}
+[data-page="home"] .box>*{width:100%;max-width:1140px;margin-inline:auto}
+[data-page="home"] .ttl{font-weight:500;font-size:35px;line-height:normal;color:#1a1a1a;text-align:center;padding:10px}
+[data-page="home"] .row{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+
+/* Principles grid (2795:59565) */
+[data-page="home"] .pr{width:350px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#1a1a1a}
+[data-page="home"] .pr-ico{width:112px;height:112px;display:flex;align-items:center;justify-content:center;margin-bottom:42px}
+[data-page="home"] .ic{position:relative;flex:none;overflow:hidden}
+[data-page="home"] .ic>img,[data-page="home"] .ic>.m{position:absolute;display:block;max-width:none}
+[data-page="home"] .ic>.m>img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none}
+[data-page="home"] .pr h3{font-weight:500;font-size:24px;line-height:normal;margin-bottom:20px}
+[data-page="home"] .pr p{font-size:15px;line-height:28px}
+
+/* Contact box (2795:70454) */
+[data-page="home"] .contact{background:#e7f9fd}
+[data-page="home"] .ct{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px;color:#1a1a1a;text-align:center}
+[data-page="home"] .ct .ttl{padding:0}
+[data-page="home"] .ct p{font-size:15px;line-height:28px}
+[data-page="home"] .cta{display:flex;justify-content:center}
+
+@media (max-width:900px){
+  [data-page="home"] .projects{padding:60px 20px 20px}
+  [data-page="home"] .projects h1{font-size:24px;line-height:29px;margin-bottom:40px}
+  [data-page="home"] .grid{grid-template-columns:1fr;gap:10px}
+  [data-page="home"] .card{height:auto;gap:22px;padding:40px 20px;border-radius:20px}
+  [data-page="home"] .stage{height:var(--hm)}
+  [data-page="home"] .stage img{--m:min(var(--wm),100vw - 56px);top:var(--tm);left:calc(50% - var(--m)/2);width:var(--m)}
+  [data-page="home"] .card .tags{font-size:13px;line-height:27px}
+  [data-page="home"] .card h2{font-size:20px;line-height:35px}
+  [data-page="home"] .box{padding:40px 20px;gap:40px}
+  [data-page="home"] .ttl{font-size:24px;padding:0}
+  [data-page="home"] .lower{gap:20px;padding-top:20px}
+  [data-page="home"] .pr h3{font-size:20px}
+  [data-page="home"] .row{flex-direction:column;align-items:center;gap:40px}
+  [data-page="home"] .pr{width:100%;max-width:350px}
+  [data-page="home"] .btn{padding-inline:30px;white-space:nowrap}
+}
