@@ -364,7 +364,7 @@
     b.type = 'button';
     b.className = 'zoom';
     b.title = 'Enlarge';
-    const alt = el.alt || [...el.querySelectorAll('img')].map(i => i.alt).filter(Boolean).join(', ');
+    const alt = el.alt || [...el.querySelectorAll('img, [role=img]')].map(i => i.alt || i.getAttribute('aria-label')).filter(Boolean).join(', ');
     b.setAttribute('aria-label', 'Enlarge image: ' + alt);
     b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ENLARGE}</svg>`;
     el.classList.add('zoomable');
