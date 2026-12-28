@@ -35,6 +35,9 @@ h1,h2,h3,h4,p{margin:0;font-weight:400}
 /* Navigation (component "Navigation", Property 1=Positive) */
 .nav{position:sticky;top:0;z-index:50;background:var(--bar);padding:15px 48px}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between}
+/* Logo + "Experience Design" (2537:25552): 215px group. The line is plain text outside the logo link and never moves. */
+.nav-id{display:flex;align-items:center;justify-content:space-between;flex:none;width:215px}
+.role{font-size:13px;line-height:normal;color:var(--ink);white-space:nowrap}
 /* Logo (component "Brand base"): the box always has the size of the onhover variant, so nothing around it moves */
 .brand{display:block;position:relative;flex:none;width:77px;height:40px;--o:left center}
 .brand img{position:absolute;top:0;bottom:0;left:0;margin-block:auto;max-width:none;transform-origin:var(--o);transition:transform .1s ease-out,opacity .1s ease-out}
@@ -142,12 +145,37 @@ h1,h2,h3,h4,p{margin:0;font-weight:400}
 [data-player]:fullscreen{background:#000;display:flex;align-items:center}
 [data-player]:fullscreen video{width:100%!important;height:100%;aspect-ratio:auto!important;object-fit:contain!important;background:#000!important}
 
+/* Enlarge images (built in js/site.js): same round button and icon as the video player */
+.zoomable{cursor:zoom-in}
+.zoom,.lb-x{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 2px 10px #0000001f;transition:background .15s,color .15s,border-color .15s}
+.zoom{position:absolute;z-index:1;width:40px!important;height:40px;margin:0!important;flex:none!important}
+.zoom svg,.lb-x svg{width:24px;height:24px;fill:currentColor;flex:none}
+.zoom:hover,.lb-x:hover,.zoomable:hover+.zoom{background:var(--blue);border-color:var(--blue);color:#fff}
+.zoom:active,.lb-x:active{background:var(--green);border-color:var(--green)}
+.zoom:focus-visible,.lb-x:focus-visible{border-radius:50%}
+.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden}
+.lb::backdrop{background:#1a1a1ae6}
+.lb[open]{animation:lb .2s ease-out}
+@keyframes lb{from{opacity:0}}
+.lb-view{width:100%;height:100%;overflow:auto;overscroll-behavior:contain;display:flex;touch-action:pan-x pan-y;scrollbar-width:none;outline:0}
+.lb-view::-webkit-scrollbar{display:none}
+.lb-pic{flex:none;margin:auto;cursor:zoom-in;-webkit-user-select:none;user-select:none}
+.lb-pic.in{cursor:zoom-out}
+.lb-pic img{max-width:none}
+.lb-pic>img{width:100%;height:100%;background:#fff}
+.lb-pic [data-page]>*{width:100%!important}
+.lb-x{position:absolute;z-index:2;top:16px;right:16px;width:48px;height:48px}
+.lb-x svg{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+/* Touch screens: a tap on the image enlarges it. The button stays there for screen readers only. */
+@media (hover:none),(max-width:900px){.zoom:not(:focus-visible){opacity:0}}
+
 /* Pages */
 [data-page]{display:none}
 [data-page].on{display:block}
 
 @media (max-width:900px){
   .nav{padding:12px 20px}
+  .lb-x{top:12px;right:12px}
   .foot{padding:48px 20px 40px}
   .foot-row{flex-direction:column;align-items:flex-start}
   .foot-cols{flex-direction:column;gap:30px}
@@ -167,6 +195,7 @@ h1,h2,h3,h4,p{margin:0;font-weight:400}
   .acc .lbl{font-size:20px;white-space:normal}
   .acc>summary:hover .lbl{transform:scale(1.1)}
 }
+@media (max-width:354px){.role{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .txtlink{text-decoration:underline;text-underline-offset:3px}

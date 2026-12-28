@@ -4,6 +4,8 @@
   const names = pages.map(p => p.dataset.page);
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
 
+  const ENLARGE = '<path d="M4 9V4h5v2H6v3zM15 4h5v5h-2V6h-3zM18 15h2v5h-5v-2h3zM6 15v3h3v2H4v-5z"/>';
+
   // Video player: a still image first. "Play video" starts the video with sound and the control bar.
   for (const box of document.querySelectorAll('[data-player]')) {
     const v = box.querySelector('video');
@@ -14,7 +16,7 @@
       again: '<path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/>',
       sound: '<path d="M4 9v6h4l5 5V4L8 9zM15.5 8v8a4.5 4.5 0 0 0 0-8z"/>',
       mute: '<path d="M4 9v6h4l5 5V4L8 9z"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-      full: '<path d="M4 9V4h5v2H6v3zM15 4h5v5h-2V6h-3zM18 15h2v5h-5v-2h3zM6 15v3h3v2H4v-5z"/>',
+      full: ENLARGE,
       small: '<path d="M7 4h2v5H4V7h3zM15 4h2v3h3v2h-5zM15 15h5v2h-3v3h-2zM4 15h5v5H7v-3H4z"/>'
     };
     const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -83,6 +85,13 @@
       waiting = false;
       go.hidden = still.hidden = true; bar.hidden = false;
       v.muted = false; v.currentTime = 0;
+      // Phones show this in the lock screen and media widget. Without it they enlarge the small favicon.
+      if (navigator.mediaSession && window.MediaMetadata) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'How I turn design into business value', artist: 'Timo Bitter',
+          artwork: [192, 512].map(n => ({ src: new URL(`assets/shared/icon-${n}.png`, document.baseURI).href, sizes: `${n}x${n}`, type: 'image/png' }))
+        });
+      }
       run(); draw(); lift(); wake();
       play.focus({ preventScroll: true });
     }
@@ -208,14 +217,16 @@
       to = Math.max(0, Math.min(slides.length - 1, to));
       if (to === at && !quiet) return;
       at = to;
+      const focusedIn = document.activeElement.closest('.track') === track;
       track.style.transform = `translateX(${-100 * at}%)`;
       slides.forEach((s, i) => { s.inert = i !== at; });
-      // Keep keyboard focus in the carousel when the used arrow disappears
+      // Keep keyboard focus in the carousel when the used arrow or the slide with the focus disappears
       const focused = document.activeElement;
       prev.hidden = at === 0;
       next.hidden = at === slides.length - 1;
       if (focused === prev && prev.hidden) next.focus();
       if (focused === next && next.hidden) prev.focus();
+      if (focusedIn && !quiet) (next.hidden ? prev : next).focus();
       if (!quiet) status.textContent = `Slide ${at + 1} of ${slides.length}`;
     }
     go(0, true);
@@ -238,5 +249,138 @@
       for (const img of c.querySelectorAll('img[loading=lazy]')) img.loading = 'eager';
       io.disconnect();
     }, { rootMargin: '600px' }).observe(c);
+  }
+
+  // Enlarge: content images open on a click or tap. Left out: page headers, portrait, tool icons, project cards and linked images.
+  const pics = [...document.querySelectorAll('.flow, .pk-slide img, .pk-body img, .ip-carousel img, .ip-body img, .pz-s1, .pz-s2, .pz-s3 img, .pz-crop, .pz-body img')]
+    .filter(el => !el.closest('a') && !el.parentElement.closest('.pz-crop'));
+  const lb = document.createElement('dialog');
+  lb.className = 'lb';
+  lb.innerHTML = `<div class="lb-view" tabindex="-1"><div class="lb-pic"></div></div>
+    <button type="button" class="lb-x" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+  document.body.append(lb);
+  const view = lb.querySelector('.lb-view'), pic = lb.querySelector('.lb-pic');
+  let ratio = 1, size = 0, fit = 0, start = 0, max = 0;
+
+  // The visible picture inside its box (object-fit: contain can leave empty edges)
+  function shown(el) {
+    let w = el.offsetWidth, h = el.offsetHeight, x = 0, y = 0;
+    if (el.naturalWidth && getComputedStyle(el).objectFit === 'contain') {
+      const k = Math.min(w / el.naturalWidth, h / el.naturalHeight);
+      x = (w - el.naturalWidth * k) / 2; y = (h - el.naturalHeight * k) / 2;
+      w -= 2 * x; h -= 2 * y;
+    }
+    return { w, h, x, y };
+  }
+  // Resize around a point of the screen, so the detail under the finger or pointer stays there
+  function scale(to, cx = innerWidth / 2, cy = innerHeight / 2) {
+    const r = pic.getBoundingClientRect();
+    const fx = (cx - r.left) / r.width, fy = (cy - r.top) / r.height;
+    size = Math.max(Math.min(fit, max), Math.min(max, to));
+    pic.style.width = size + 'px';
+    pic.style.height = size / ratio + 'px';
+    const n = pic.getBoundingClientRect();
+    view.scrollLeft += n.left + fx * n.width - cx;
+    view.scrollTop += n.top + fy * n.height - cy;
+    pic.classList.toggle('in', size > fit * 1.02 || size >= max * .98);
+  }
+  function measure(inline) {
+    const phone = innerWidth <= 900, edge = phone ? 0 : 48;
+    fit = Math.min(max, innerWidth - 2 * edge, (innerHeight - (phone ? 0 : 48)) * ratio);
+    // Where fitting the screen makes it hardly larger than on the page (phones), open closer and let people move around
+    start = fit >= inline * (phone ? 1.7 : 1.2) ? fit : Math.min(max, inline * (phone ? 2.4 : 1.4));
+  }
+  let inline = 0;
+  function open(el, e) {
+    const img = el.tagName === 'IMG';
+    if (img && !el.naturalWidth) { // still loading: open as soon as its size is known
+      el.loading = 'eager';
+      el.decode().then(() => { if (el.offsetWidth) open(el, e); }, () => {});
+      return;
+    }
+    const s = shown(el);
+    const vector = img && /\.svg/.test(el.src);
+    ratio = img && el.naturalWidth && !vector ? el.naturalWidth / el.naturalHeight : s.w / s.h;
+    inline = s.w;
+    max = !img ? 2000 : vector ? Math.max(2400, 4 * s.w) : Math.max(el.naturalWidth, s.w);
+    const copy = el.cloneNode(true);
+    copy.classList.remove('zoomable');
+    for (const i of [copy, ...copy.querySelectorAll('img')]) if (i.tagName === 'IMG') { i.loading = 'eager'; i.draggable = false; }
+    if (img) { copy.removeAttribute('class'); pic.replaceChildren(copy); }
+    else {
+      // Slides built from several parts keep their page's styles
+      const page = document.createElement('div');
+      page.dataset.page = el.closest('[data-page]').dataset.page;
+      page.className = 'on';
+      page.append(copy);
+      pic.replaceChildren(page);
+    }
+    lb.setAttribute('aria-label', 'Enlarged image');
+    // No jump when the page's scrollbar disappears
+    document.body.style.paddingRight = innerWidth - document.documentElement.clientWidth + 'px';
+    document.documentElement.style.overflow = 'hidden';
+    lb.showModal();
+    measure(inline);
+    pic.style.width = fit + 'px'; pic.style.height = fit / ratio + 'px';
+    view.scrollTo(0, 0);
+    // Open at the part that was clicked
+    const box = el.getBoundingClientRect(), r = pic.getBoundingClientRect();
+    const at = e && e.detail ? [(e.clientX - box.left - s.x) / s.w, (e.clientY - box.top - s.y) / s.h] : [.5, .5];
+    scale(start, r.left + at[0] * r.width, r.top + at[1] * r.height);
+  }
+  lb.addEventListener('close', () => {
+    document.documentElement.style.overflow = document.body.style.paddingRight = '';
+    pic.replaceChildren();
+  });
+  lb.querySelector('.lb-x').addEventListener('click', () => lb.close());
+  addEventListener('hashchange', () => lb.close());
+  addEventListener('resize', () => { if (lb.open) { measure(inline); scale(start); } });
+  // A click on the image goes closer or back to the whole image; a click next to it closes
+  let pinch = null, pinched = 0;
+  view.addEventListener('click', e => {
+    if (e.timeStamp - pinched < 400) return;
+    if (!pic.contains(e.target)) return lb.close();
+    if (size > fit * 1.02) scale(fit, e.clientX, e.clientY);
+    else if (max > fit * 1.02) scale(Math.min(max, fit * 2.4), e.clientX, e.clientY);
+    else lb.close();
+  });
+  view.addEventListener('keydown', e => {
+    if (e.key === '+') scale(size * 1.4); else if (e.key === '-') scale(size / 1.4);
+  });
+  // Two fingers: free zoom
+  const gap = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  view.addEventListener('touchstart', e => { pinch = e.touches.length === 2 ? { d: gap(e.touches), size } : null; }, { passive: true });
+  view.addEventListener('touchmove', e => {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();
+    pinched = e.timeStamp;
+    const t = e.touches;
+    scale(pinch.size * gap(t) / pinch.d, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+  }, { passive: false });
+  view.addEventListener('touchend', () => { pinch = null; });
+
+  for (const el of pics) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'zoom';
+    b.title = 'Enlarge';
+    const alt = el.alt || [...el.querySelectorAll('img')].map(i => i.alt).filter(Boolean).join(', ');
+    b.setAttribute('aria-label', 'Enlarge image: ' + alt);
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ENLARGE}</svg>`;
+    el.classList.add('zoomable');
+    el.after(b);
+    const box = el.parentElement;
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    // Sits in the image's lower right corner, like the button in the video player
+    const place = () => {
+      const s = shown(el), left = el.classList.contains('ip-complex-bg');
+      b.style.left = el.offsetLeft + s.x + (left ? 12 : s.w - 52) + 'px';
+      b.style.top = el.offsetTop + s.y + s.h - 52 + 'px';
+    };
+    const ro = new ResizeObserver(place);
+    ro.observe(el); ro.observe(box);
+    el.addEventListener('load', place);
+    b.addEventListener('click', () => open(el));
+    el.addEventListener('click', e => open(el, e));
   }
 }
