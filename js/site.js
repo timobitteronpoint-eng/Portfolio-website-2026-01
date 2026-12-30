@@ -4,6 +4,9 @@
   const names = pages.map(p => p.dataset.page);
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
 
+  // How much an element is enlarged on large screens (see --z in the head of the page)
+  const grown = el => el.getBoundingClientRect().width / el.offsetWidth || 1;
+
   const ENLARGE = '<path d="M4 9V4h5v2H6v3zM15 4h5v5h-2V6h-3zM18 15h2v5h-5v-2h3zM6 15v3h3v2H4v-5z"/>';
 
   // Video player: a still image first. "Play video" starts the video with sound and the control bar.
@@ -57,7 +60,7 @@
     // Low screens: lift the bar, so it never sits below the visible part of the video
     function lift() {
       const r = box.getBoundingClientRect();
-      const hidden = isFull() ? 0 : Math.max(0, Math.min(r.bottom - innerHeight, r.height - 140));
+      const hidden = isFull() ? 0 : Math.max(0, Math.min(r.bottom - innerHeight, r.height - 140)) / grown(box);
       bar.style.setProperty('--lift', hidden + 'px');
     }
     addEventListener('scroll', lift, { passive: true });
@@ -182,7 +185,8 @@
     head.addEventListener('click', e => {
       if (calm.matches) return;
       e.preventDefault();
-      const from = d.getBoundingClientRect().height;
+      const k = grown(d);
+      const from = d.getBoundingClientRect().height / k;
       const opening = !d.open || d.classList.contains('closing');
       if (run) run.cancel();
       d.classList.toggle('closing', !opening);
@@ -192,7 +196,7 @@
         d.open = true;
       }
       const line = d.offsetHeight - d.clientHeight;
-      const to = opening ? d.getBoundingClientRect().height : head.getBoundingClientRect().height + line;
+      const to = (opening ? d : head).getBoundingClientRect().height / k + (opening ? 0 : line);
       run = d.animate({ height: [from + 'px', to + 'px'] }, { duration: 600, easing: 'cubic-bezier(.4,0,.2,1)' });
       run.onfinish = () => {
         run = null;
@@ -311,7 +315,8 @@
       el.decode().then(() => { if (el.offsetWidth) open(el, e); }, () => {});
       return;
     }
-    const s = shown(el);
+    const s = shown(el), k = grown(el);
+    for (const p in s) s[p] *= k;
     const vector = img && /\.svg/.test(el.src);
     ratio = img && el.naturalWidth && !vector ? el.naturalWidth / el.naturalHeight : s.w / s.h;
     inline = s.w;

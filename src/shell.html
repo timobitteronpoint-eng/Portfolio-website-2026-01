@@ -10,6 +10,18 @@
 <link rel="apple-touch-icon" href="assets/shared/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#fcfcfc">
+<script>
+// Large screens: header, page and footer grow together. Factor 1 up to 1707 px width, 1.4 at 2560, never more than the height allows
+{
+  const grow = () => {
+    if (document.fullscreenElement) return;
+    const z = Math.max(1, Math.min(2, 1 + (innerWidth - 1707) * .4 / 853, innerHeight / 860));
+    document.documentElement.style.setProperty('--z', z.toFixed(3));
+  };
+  grow();
+  addEventListener('resize', grow);
+}
+</script>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
 </head>

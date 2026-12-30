@@ -20,6 +20,12 @@
 [data-page="pre-zero"] .pz-ph-logo{left:41.49px;top:233.72px;width:167.522px;height:68.383px;object-fit:cover}
 [data-page="pre-zero"] .pz-ph-finder{left:43.07px;top:315.73px}
 [data-page="pre-zero"] .pz-ph-camera{left:120.95px;top:25.37px}
+/* Wider than 1280: the photo fills the full width, phone and title stay on the 1280 content width */
+@media (min-width:1281px){
+  [data-page="pre-zero"] .pz-hero{max-width:none}
+  [data-page="pre-zero"] .pz-hero-bg{--w:max(1670px,100vw/var(--z,1) + 30px);width:var(--w);left:calc(50% - 15px - var(--w)/2);height:auto;aspect-ratio:1670/783;/* the table edge stays at the same height */top:calc(376px - var(--w)*.3212)}
+  [data-page="pre-zero"] .pz-phone{left:calc(50% - 595.31px)}
+}
 [data-page="pre-zero"] .pz-hero-title{position:absolute;z-index:2;left:50%;bottom:0;transform:translateX(-50%);width:500px;max-width:calc(100% - 40px);padding-bottom:40px;display:flex;flex-direction:column;gap:22px;text-align:center;font-weight:500}
 [data-page="pre-zero"] .pz-hero-title h1{font-size:24px;line-height:35px;font-weight:500;color:#fff}
 [data-page="pre-zero"] .pz-hero-title p{font-size:15px;line-height:27px;color:#fff}

@@ -4,9 +4,18 @@
 /* Hero: intro video replaces "Hero image container" (2795:50130), 1280x683.68 full width */
 [data-page="home"] .hero{background:#fff}
 [data-page="home"] .hero video{width:100%;max-width:none;aspect-ratio:1280/683.68;object-fit:cover;background:#fff}
+/* Wider than 1280: the video is only as high as the screen allows, so "Explore featured stories" shows below it.
+   265 = header 79 + space 120 + headline 42 + 24 below. Low screens: the space above the headline shrinks to 60 first, then the video, down to 460.
+   The blue half of the still image continues to the right edge. */
+@media (min-width:1281px){
+  [data-page="home"] .hero:not(:fullscreen){--vh:min(53.4125vw/var(--z,1),1400px/var(--z,1),max(100vh/var(--z,1) - 265px,min(600px,max(460px,100vh/var(--z,1) - 205px))));background:linear-gradient(to right,#fff 50%,#0090ff 50%)}
+  [data-page="home"] .hero:not(:fullscreen):has(.pl-still[hidden]){background:#fff}
+  [data-page="home"] .hero:not(:fullscreen) :is(video,.pl-still){width:min(100%,var(--vh)*1.87222);height:var(--vh);margin-inline:auto}
+}
 
 /* Projects wrapper (2795:51267) */
 [data-page="home"] .projects{background:#fff;padding:120px 19.5px 40px}
+@media (min-width:1281px){[data-page="home"] .projects{padding-top:clamp(60px,100vh/var(--z,1) - 745px,120px)}}
 [data-page="home"] .projects h1{font-weight:500;font-size:35px;line-height:42px;color:#1a1a1a;text-align:center;margin-bottom:40px}
 [data-page="home"] .grid{max-width:1161px;margin-inline:auto;display:grid;grid-template-columns:767.8fr 374.5fr;gap:18.7px}
 [data-page="home"] .card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:20.6px;height:365px;padding:37.5px 18.7px;border-radius:18.7px;text-align:center;color:#000;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s ease}

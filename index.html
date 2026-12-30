@@ -20,8 +20,20 @@
 <link rel="apple-touch-icon" href="assets/shared/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#fcfcfc">
-<link rel="stylesheet" href="css/site.css?v=5875bebf">
-<link rel="stylesheet" href="css/pages.css?v=33d26b42">
+<script>
+// Large screens: header, page and footer grow together. Factor 1 up to 1707 px width, 1.4 at 2560, never more than the height allows
+{
+  const grow = () => {
+    if (document.fullscreenElement) return;
+    const z = Math.max(1, Math.min(2, 1 + (innerWidth - 1707) * .4 / 853, innerHeight / 860));
+    document.documentElement.style.setProperty('--z', z.toFixed(3));
+  };
+  grow();
+  addEventListener('resize', grow);
+}
+</script>
+<link rel="stylesheet" href="css/site.css?v=f7caa3aa">
+<link rel="stylesheet" href="css/pages.css?v=05511f94">
 </head>
 <body>
 <header class="nav">
@@ -45,17 +57,17 @@
     <h1>Explore featured stories</h1>
     <div class="grid">
       <a class="card yellow" href="pre-zero">
-        <div class="stage" style="--h:153.6px;--hm:164px;--w:494px;--wm:192px;--t:-46px;--tm:-49px"><picture><source media="(max-width: 900px)" srcset="assets/home/mockup-pre-zero-mobile-2x.png 2x, assets/home/mockup-pre-zero-mobile.png 3x" width="192" height="256"><img src="assets/home/mockup-pre-zero.png" srcset="assets/home/mockup-pre-zero-1x.png 1x, assets/home/mockup-pre-zero-1_5x.png 1.5x, assets/home/mockup-pre-zero-2x.png 2x, assets/home/mockup-pre-zero.png 3x" width="494" height="244" alt="Three phone screens of the recycled-products app"></picture></div>
+        <div class="stage" style="--h:153.6px;--hm:164px;--w:494px;--wm:192px;--t:-46px;--tm:-49px"><picture><source media="(max-width: 900px)" srcset="assets/home/mockup-pre-zero-mobile-2x.png 2x, assets/home/mockup-pre-zero-mobile.png 3x" width="192" height="256"><source media="(min-width: 1708px)" srcset="assets/home/mockup-pre-zero-2x.png 1x, assets/home/mockup-pre-zero.png 1.5x"><img src="assets/home/mockup-pre-zero.png" srcset="assets/home/mockup-pre-zero-1x.png 1x, assets/home/mockup-pre-zero-1_5x.png 1.5x, assets/home/mockup-pre-zero-2x.png 2x, assets/home/mockup-pre-zero.png 3x" width="494" height="244" alt="Three phone screens of the recycled-products app"></picture></div>
         <h2>How I helped people to find recycled products next door</h2>
         <p class="tags">Discovery | Definition | Ideation | Delivery | Mobile</p>
       </a>
       <a class="card pink" href="insurance-portal">
-        <div class="stage" style="--h:153.6px;--hm:164px;--w:314px;--wm:98px;--t:-14px;--tm:-14px"><picture><source media="(max-width: 900px)" srcset="assets/home/mockup-insurance-portal-mobile-2x.png 2x, assets/home/mockup-insurance-portal-mobile.png 3x" width="98" height="192"><img src="assets/home/mockup-insurance-portal.png" srcset="assets/home/mockup-insurance-portal-1x.png 1x, assets/home/mockup-insurance-portal-1_5x.png 1.5x, assets/home/mockup-insurance-portal-2x.png 2x, assets/home/mockup-insurance-portal.png 3x" width="314" height="180" alt="Three phone screens of the insurance customer portal"></picture></div>
+        <div class="stage" style="--h:153.6px;--hm:164px;--w:314px;--wm:98px;--t:-14px;--tm:-14px"><picture><source media="(max-width: 900px)" srcset="assets/home/mockup-insurance-portal-mobile-2x.png 2x, assets/home/mockup-insurance-portal-mobile.png 3x" width="98" height="192"><source media="(min-width: 1708px)" srcset="assets/home/mockup-insurance-portal-2x.png 1x, assets/home/mockup-insurance-portal.png 1.5x"><img src="assets/home/mockup-insurance-portal.png" srcset="assets/home/mockup-insurance-portal-1x.png 1x, assets/home/mockup-insurance-portal-1_5x.png 1.5x, assets/home/mockup-insurance-portal-2x.png 2x, assets/home/mockup-insurance-portal.png 3x" width="314" height="180" alt="Three phone screens of the insurance customer portal"></picture></div>
         <h2>How I built a customer portal for insurance partners</h2>
         <p class="tags">Discovery | Definition | Ideation | Prototyping | Mobile</p>
       </a>
       <a class="card cyan wide" href="packa">
-        <div class="stage" style="--h:187.3px;--hm:156px;--w:912px;--wm:312px;--t:-9px;--tm:-19px"><picture><source media="(max-width: 900px)" srcset="assets/home/mockup-packa-mobile-2x.png 2x, assets/home/mockup-packa-mobile.png 3x" width="312" height="178"><img src="assets/home/mockup-packa.png" srcset="assets/home/mockup-packa-1x.png 1x, assets/home/mockup-packa-1_5x.png 1.5x, assets/home/mockup-packa-2x.png 2x, assets/home/mockup-packa.png 3x" width="912" height="196" alt="Three laptops showing the packa packaging reporting tool" loading="lazy"></picture></div>
+        <div class="stage" style="--h:187.3px;--hm:156px;--w:912px;--wm:312px;--t:-9px;--tm:-19px"><picture><source media="(max-width: 900px)" srcset="assets/home/mockup-packa-mobile-2x.png 2x, assets/home/mockup-packa-mobile.png 3x" width="312" height="178"><source media="(min-width: 1708px)" srcset="assets/home/mockup-packa-2x.png 1x, assets/home/mockup-packa.png 1.5x"><img src="assets/home/mockup-packa.png" srcset="assets/home/mockup-packa-1x.png 1x, assets/home/mockup-packa-1_5x.png 1.5x, assets/home/mockup-packa-2x.png 2x, assets/home/mockup-packa.png 3x" width="912" height="196" alt="Three laptops showing the packa packaging reporting tool" loading="lazy"></picture></div>
         <h2>How I saved customer success cost for a leading packaging reporting tool</h2>
         <p class="tags">Discovery | Feature Ideation | Desktop</p>
       </a>
@@ -116,6 +128,6 @@
     <small>This website and its components have been built by hand in Figma Design and were published using AI</small>
   </div>
 </footer>
-<script src="js/site.js?v=4a346cab"></script>
+<script src="js/site.js?v=8c22d6be"></script>
 </body>
 </html>
