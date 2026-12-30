@@ -1,4 +1,4 @@
-// Page switching on the URL hash (#about, #imprint, #packa, #pre-zero, #insurance-portal; empty = home).
+// Website: one file per page (/packa, /about ...). Artifact: all pages in one file, switched by the URL hash (#packa, #about ...; empty = home).
 {
   const pages = [...document.querySelectorAll('[data-page]')];
   const names = pages.map(p => p.dataset.page);
@@ -154,8 +154,18 @@
       if (!page.contains(v)) v.pause(); else if (v.reset) v.reset(); else { v.currentTime = 0; v.play().catch(() => {}); }
     }
   }
-  addEventListener('hashchange', show);
-  show();
+  if (pages.length > 1) {
+    addEventListener('hashchange', show);
+    show();
+  } else {
+    // Back button: a page kept in memory comes back with its video stopped
+    addEventListener('pagehide', () => { for (const v of document.querySelectorAll('video')) v.pause(); });
+    // Opened as a local file: there the addresses need their file ending
+    if (location.protocol === 'file:') for (const a of document.querySelectorAll('a[href]')) {
+      const to = a.getAttribute('href');
+      if (to === './') a.href = 'index.html'; else if (/^[a-z-]+$/.test(to)) a.href = to + '.html';
+    }
+  }
 
   // Safari on iPhone only shows the pressed (green) state when the page listens for touches
   document.addEventListener('touchstart', () => {}, { passive: true });
