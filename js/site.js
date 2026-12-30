@@ -157,6 +157,9 @@
   addEventListener('hashchange', show);
   show();
 
+  // Safari on iPhone only shows the pressed (green) state when the page listens for touches
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
   // Accordions: soft 600 ms expand and collapse. A click during the movement turns it around.
   for (const d of document.querySelectorAll('details.acc')) {
     const head = d.querySelector('summary');

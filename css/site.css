@@ -55,9 +55,10 @@ h1,h2,h3,h4,p{margin:0;font-weight:400}
 .foot-row{display:flex;justify-content:space-between;align-items:center;gap:30px}
 .foot-cols{display:flex;gap:10px;align-items:flex-start}
 .foot-col{display:flex;flex-direction:column;gap:10px;font-weight:500;font-size:15px;line-height:normal}
-.foot-col:nth-child(1){width:151px}
-.foot-col:nth-child(2){width:520px}
+.foot-col:nth-child(1){width:510px}
+.foot-col:nth-child(2){width:141px}
 .foot-col:nth-child(3){padding-right:50px}
+.foot-col:nth-child(n+2){flex-shrink:0}
 .foot-col h4{font-weight:500;color:var(--ink);font-size:15px}
 .foot-col a{color:var(--grey);min-height:19px;transition:color .15s}
 .foot-col a:hover{color:var(--blue)}
@@ -75,12 +76,31 @@ h1,h2,h3,h4,p{margin:0;font-weight:400}
 .li:active .h{display:none}.li:active .c{display:block;transform:none}
 .foot-brand .li{justify-content:flex-end}
 
+/* Icon + text link (components "LinkedIn w string" 3366:77356, "Download w string" 40000161:53842) */
+.lk{display:inline-flex;align-items:center;gap:20px;height:35px;padding:0 7.447px;border-radius:3.7px;font-size:18px;line-height:normal;color:var(--black);white-space:nowrap;transition:color .15s}
+.lk svg{flex:none;width:35px;height:35px;fill:#333;transition:fill .15s,transform .15s}
+.lk:hover{color:var(--blue)}.lk:hover svg{fill:currentColor;transform:scale(1.057)}
+.lk:focus-visible{color:var(--green);outline:2.2px solid var(--green);outline-offset:0;border-radius:3.7px}.lk:focus-visible svg{fill:currentColor}
+.lk:active{color:var(--green);transition:none}.lk:active svg{fill:currentColor;transform:none;transition:none}
+.lk[aria-disabled=true]{color:var(--muted);pointer-events:none}.lk[aria-disabled=true] svg{fill:currentColor}
+
 /* Pill button (component "Buttons") */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;width:369px;max-width:100%;padding:10px 80px;border:1px solid var(--grey);border-radius:300px;font-size:15px;line-height:28px;color:var(--black);transition:background .15s,color .15s,border-color .15s}
 .btn img{width:45px;height:45px}
-.btn .h{display:none}
+.btn .h,.btn .c{display:none}
 .btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn:hover .d{display:none}.btn:hover .h{display:block}
+.btn:active{background:var(--green);border-color:var(--green);color:#fff;transition:none}
+.btn:active .d,.btn:active .h{display:none}.btn:active .c{display:block}
+
+/* Next project box above the footer of each case study (components "Box/NextProject" and "Buttons Next Project") */
+.nextbox{background:var(--bar);padding:60px 40px 50px;display:flex;flex-direction:column;align-items:center;gap:60px;text-align:center;color:var(--black)}
+.nextbox h2{font-weight:500;font-size:34px;line-height:41px}
+.go{width:auto;padding:9px 79px}
+.go svg{flex:none}
+.go circle{fill:#86b3ff;opacity:.3}
+.go path{fill:var(--blue)}
+.go:hover circle,.go:hover path,.go:active circle,.go:active path{fill:#fff}
 
 /* Accordion (component "Accordion": Default/Onhover × collapsed/expanded) */
 .acc{border-bottom:1px solid var(--line)}
@@ -120,8 +140,8 @@ h1,h2,h3,h4,p{margin:0;font-weight:400}
 .pl-go,.pl-bar{position:absolute;z-index:2;left:50%;display:flex;align-items:center}
 .pl-go{top:50%;transform:translate(-50%,-50%)}
 .pl-bar{bottom:calc(30px + var(--lift,0px));transform:translateX(-50%)}
-/* Still image: moved up a little, so the centred button never covers the title */
-.pl-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateY(-6.5%);pointer-events:none}
+/* Still image: same position as the video, so nothing jumps on play */
+.pl-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 [data-player]:has(.pl-still:not([hidden])) video{opacity:0}
 .pl-go[hidden],.pl-still[hidden],.pl-bar[hidden],.pl-full[hidden]{display:none}
 .pl-go,.pl-bar{border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 2px 10px #0000001f}
@@ -169,6 +189,10 @@ h1,h2,h3,h4,p{margin:0;font-weight:400}
 /* Touch screens: a tap on the image enlarges it. The button stays there for screen readers only. */
 @media (hover:none),(max-width:900px){.zoom:not(:focus-visible){opacity:0}}
 
+/* More content: arrow under the carousel, one colour per project (component "More content") */
+.more{width:100%;height:48px;margin-top:50px;display:flex;justify-content:center}
+.more svg{fill:currentColor}
+
 /* Pages */
 [data-page]{display:none}
 [data-page].on{display:block}
@@ -188,9 +212,11 @@ h1,h2,h3,h4,p{margin:0;font-weight:400}
   .pl-bar{bottom:calc(12px + var(--lift,0px))}
   .pl-go{width:48px;height:48px;padding:0;justify-content:center}
   .pl-go span{display:none}
-  .pl-still{transform:translateY(-13%)}
   .pl-bar{width:calc(100% - 24px);height:48px;gap:4px;padding:0 4px}
   .pl-vol{display:none}
+  .nextbox{padding-inline:30px}
+  .nextbox h2{padding-inline:10px;font-size:24px;line-height:34px}
+  .go{width:100%;max-width:369px;padding-inline:20px}
   .acc>summary{padding-inline:20px}
   .acc .lbl{font-size:20px;white-space:normal}
   .acc>summary:hover .lbl{transform:scale(1.1)}

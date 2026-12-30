@@ -48,6 +48,7 @@
 
 /* Project Carousel (3624:85713) – starts at the 120px content edge and runs off the right edge */
 [data-page="pre-zero"] .pz-carousel{width:calc(100% - 240px);max-width:1040px;margin:70px auto 0}
+[data-page="pre-zero"] .more{color:#fada0a}
 [data-page="pre-zero"] .pz-slide{width:min(1000px,100%);aspect-ratio:2/1;margin:0;position:relative;overflow:hidden}
 [data-page="pre-zero"] .pz-slide img{position:absolute;max-width:none}
 [data-page="pre-zero"] .pz-s1{background:#fff}
@@ -78,7 +79,7 @@
 [data-page="pre-zero"] .pz-s3 img{inset:0;width:100%;height:100%}
 
 /* Story Details Accordions (2836:75065) */
-[data-page="pre-zero"] .pz-details{margin-top:73px}
+[data-page="pre-zero"] .pz-details{margin-top:70px}
 [data-page="pre-zero"] .pz-details-ttl{padding:30px 120px;font-size:34px;line-height:normal;font-weight:500;color:#1a1a1a}
 [data-page="pre-zero"] .acc{border-bottom-color:#808080}
 

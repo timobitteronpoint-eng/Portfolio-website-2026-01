@@ -1,6 +1,6 @@
 /* About me – Figma "MacBook Air - 8" 2836:70513 */
 /* Hero (2836:70515) */
-[data-page="about"] .hero{overflow:clip;display:flex;justify-content:center;align-items:stretch;gap:50px;padding:100px 20px}
+[data-page="about"] .hero{overflow:clip;display:flex;justify-content:center;align-items:stretch;gap:50px;padding:100px 20px 40px}
 [data-page="about"] .collage{flex:none;width:400px;height:400px;display:flex;align-items:center}
 [data-page="about"] .core{position:relative;width:400px;height:309.65px}
 [data-page="about"] .blk{position:absolute;display:flex;align-items:center;justify-content:center}
@@ -13,11 +13,10 @@
 [data-page="about"] .intro{flex:none;width:400px;display:flex;flex-direction:column;justify-content:center;gap:20px;color:#1a1a1a}
 [data-page="about"] .intro h1{font-size:35px;line-height:45px;font-weight:600}
 [data-page="about"] .intro p{font-size:24px;line-height:40px}
-[data-page="about"] .links{display:flex;align-items:center;padding:24px 0}
-[data-page="about"] .links .li{width:auto;padding:0 7.447px;justify-content:flex-end}
+[data-page="about"] .links{display:flex;align-items:center;gap:20px;padding:24px 0}
 
 /* Toolbox (3131:61218) */
-[data-page="about"] .toolbox{padding-bottom:100px}
+[data-page="about"] .toolbox{padding:40px 0 100px}
 [data-page="about"] .toolbox h2,[data-page="about"] .cv h2{padding:30px 120px;font-size:34px;font-weight:500;line-height:normal;color:#1a1a1a}
 [data-page="about"] .tools{display:flex;flex-direction:column;gap:50px;padding:10px 120px}
 [data-page="about"] .pair{display:flex;gap:10px;align-items:stretch}
@@ -29,7 +28,6 @@
 [data-page="about"] .flow{width:800px;max-width:100%;height:auto;margin:0 auto}
 
 /* CV accordions (2836:70520) + expanded variants 2836:70578 / 2836:70771 */
-[data-page="about"] .cv h2{padding-bottom:20px}
 [data-page="about"] .acc .body{display:flex;flex-direction:column;gap:40px;padding:30px 120px 50px}
 [data-page="about"] .pos{display:flex;flex-direction:column;gap:20px;color:#010102}
 [data-page="about"] .pos .date{font-size:13px;line-height:15px;font-weight:500;color:#666;opacity:.8}
@@ -42,13 +40,14 @@
 
 @media (max-width:900px){
   /* Mobile frame 40000003:20023 */
-  [data-page="about"] .hero{flex-direction:column;align-items:center;gap:20px;padding:40px 20px}
+  [data-page="about"] .hero{flex-direction:column;align-items:center;gap:20px;padding:40px 20px 20px}
   [data-page="about"] .collage{width:335px;max-width:100%;height:400px}
   [data-page="about"] .core{width:335px;margin-left:-23px}
   [data-page="about"] .intro{width:100%;max-width:400px}
   [data-page="about"] .intro h1{font-size:24px;line-height:29px}
   [data-page="about"] .intro p{font-size:20px;line-height:35px}
-  [data-page="about"] .toolbox{padding-bottom:100px}
+  [data-page="about"] .links{flex-direction:column;align-items:flex-start;gap:24px;padding:20px 0 24px}
+  [data-page="about"] .toolbox{padding-top:20px}
   [data-page="about"] .toolbox h2,[data-page="about"] .cv h2{padding:30px 20px;font-size:24px;line-height:29px}
   [data-page="about"] .tools{padding:10px 20px}
   [data-page="about"] .pair{flex-direction:column;gap:10px}

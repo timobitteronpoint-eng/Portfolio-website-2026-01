@@ -41,7 +41,8 @@
 
 /* Carousel ("Project Carousel"): starts at the 120px content edge, runs past the right edge */
 [data-page="insurance-portal"] .ip-sheet{padding-bottom:50px}
-[data-page="insurance-portal"] .ip-carousel{width:calc(100% - 240px);max-width:1040px;margin:0 auto 70px}
+[data-page="insurance-portal"] .ip-carousel{width:calc(100% - 240px);max-width:1040px;margin:0 auto}
+[data-page="insurance-portal"] .more{margin-bottom:70px;color:#f58df5}
 [data-page="insurance-portal"] .ip-carousel img{width:960px;height:auto}
 
 /* Expanded accordion content: 960 wide, 50px under the header, 40px between blocks, 50px bottom */

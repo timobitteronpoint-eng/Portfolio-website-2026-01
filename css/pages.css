@@ -1,7 +1,7 @@
 /* about.css */
 /* About me – Figma "MacBook Air - 8" 2836:70513 */
 /* Hero (2836:70515) */
-[data-page="about"] .hero{overflow:clip;display:flex;justify-content:center;align-items:stretch;gap:50px;padding:100px 20px}
+[data-page="about"] .hero{overflow:clip;display:flex;justify-content:center;align-items:stretch;gap:50px;padding:100px 20px 40px}
 [data-page="about"] .collage{flex:none;width:400px;height:400px;display:flex;align-items:center}
 [data-page="about"] .core{position:relative;width:400px;height:309.65px}
 [data-page="about"] .blk{position:absolute;display:flex;align-items:center;justify-content:center}
@@ -14,11 +14,10 @@
 [data-page="about"] .intro{flex:none;width:400px;display:flex;flex-direction:column;justify-content:center;gap:20px;color:#1a1a1a}
 [data-page="about"] .intro h1{font-size:35px;line-height:45px;font-weight:600}
 [data-page="about"] .intro p{font-size:24px;line-height:40px}
-[data-page="about"] .links{display:flex;align-items:center;padding:24px 0}
-[data-page="about"] .links .li{width:auto;padding:0 7.447px;justify-content:flex-end}
+[data-page="about"] .links{display:flex;align-items:center;gap:20px;padding:24px 0}
 
 /* Toolbox (3131:61218) */
-[data-page="about"] .toolbox{padding-bottom:100px}
+[data-page="about"] .toolbox{padding:40px 0 100px}
 [data-page="about"] .toolbox h2,[data-page="about"] .cv h2{padding:30px 120px;font-size:34px;font-weight:500;line-height:normal;color:#1a1a1a}
 [data-page="about"] .tools{display:flex;flex-direction:column;gap:50px;padding:10px 120px}
 [data-page="about"] .pair{display:flex;gap:10px;align-items:stretch}
@@ -30,7 +29,6 @@
 [data-page="about"] .flow{width:800px;max-width:100%;height:auto;margin:0 auto}
 
 /* CV accordions (2836:70520) + expanded variants 2836:70578 / 2836:70771 */
-[data-page="about"] .cv h2{padding-bottom:20px}
 [data-page="about"] .acc .body{display:flex;flex-direction:column;gap:40px;padding:30px 120px 50px}
 [data-page="about"] .pos{display:flex;flex-direction:column;gap:20px;color:#010102}
 [data-page="about"] .pos .date{font-size:13px;line-height:15px;font-weight:500;color:#666;opacity:.8}
@@ -43,13 +41,14 @@
 
 @media (max-width:900px){
   /* Mobile frame 40000003:20023 */
-  [data-page="about"] .hero{flex-direction:column;align-items:center;gap:20px;padding:40px 20px}
+  [data-page="about"] .hero{flex-direction:column;align-items:center;gap:20px;padding:40px 20px 20px}
   [data-page="about"] .collage{width:335px;max-width:100%;height:400px}
   [data-page="about"] .core{width:335px;margin-left:-23px}
   [data-page="about"] .intro{width:100%;max-width:400px}
   [data-page="about"] .intro h1{font-size:24px;line-height:29px}
   [data-page="about"] .intro p{font-size:20px;line-height:35px}
-  [data-page="about"] .toolbox{padding-bottom:100px}
+  [data-page="about"] .links{flex-direction:column;align-items:flex-start;gap:24px;padding:20px 0 24px}
+  [data-page="about"] .toolbox{padding-top:20px}
   [data-page="about"] .toolbox h2,[data-page="about"] .cv h2{padding:30px 20px;font-size:24px;line-height:29px}
   [data-page="about"] .tools{padding:10px 20px}
   [data-page="about"] .pair{flex-direction:column;gap:10px}
@@ -193,7 +192,8 @@
 
 /* Carousel ("Project Carousel"): starts at the 120px content edge, runs past the right edge */
 [data-page="insurance-portal"] .ip-sheet{padding-bottom:50px}
-[data-page="insurance-portal"] .ip-carousel{width:calc(100% - 240px);max-width:1040px;margin:0 auto 70px}
+[data-page="insurance-portal"] .ip-carousel{width:calc(100% - 240px);max-width:1040px;margin:0 auto}
+[data-page="insurance-portal"] .more{margin-bottom:70px;color:#f58df5}
 [data-page="insurance-portal"] .ip-carousel img{width:960px;height:auto}
 
 /* Expanded accordion content: 960 wide, 50px under the header, 40px between blocks, 50px bottom */
@@ -320,6 +320,8 @@
 [data-page="packa"] .pk-carousel{width:100%}
 [data-page="packa"] .pk-slide img{width:auto;height:auto;max-width:100%;max-height:500px}
 
+[data-page="packa"] .more{margin-top:0;color:#34caee}
+
 /* Story Details Accordions */
 /* Expanded content: 960 wide, 50px under the header, 40px between blocks */
 [data-page="packa"] .pk-body{padding:50px 120px;display:flex;flex-direction:column;gap:40px;color:#000;font-size:15px;line-height:28px}
@@ -425,6 +427,7 @@
 
 /* Project Carousel (3624:85713) – starts at the 120px content edge and runs off the right edge */
 [data-page="pre-zero"] .pz-carousel{width:calc(100% - 240px);max-width:1040px;margin:70px auto 0}
+[data-page="pre-zero"] .more{color:#fada0a}
 [data-page="pre-zero"] .pz-slide{width:min(1000px,100%);aspect-ratio:2/1;margin:0;position:relative;overflow:hidden}
 [data-page="pre-zero"] .pz-slide img{position:absolute;max-width:none}
 [data-page="pre-zero"] .pz-s1{background:#fff}
@@ -455,7 +458,7 @@
 [data-page="pre-zero"] .pz-s3 img{inset:0;width:100%;height:100%}
 
 /* Story Details Accordions (2836:75065) */
-[data-page="pre-zero"] .pz-details{margin-top:73px}
+[data-page="pre-zero"] .pz-details{margin-top:70px}
 [data-page="pre-zero"] .pz-details-ttl{padding:30px 120px;font-size:34px;line-height:normal;font-weight:500;color:#1a1a1a}
 [data-page="pre-zero"] .acc{border-bottom-color:#808080}
 
